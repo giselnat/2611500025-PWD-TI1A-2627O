@@ -123,3 +123,8 @@ VALUES
 - **Basis Data yang Diekspor:** `db_pwd_nim`
 - **Export Method:** `Quick`
 - **Format:** `SQL`
+## G.2. Mengekspor Basis Data ke Format SQL
+
+- **Nama Berkas:** `db_pwd_nim.sql`
+- **Lokasi Penyimpanan:** `pertemuan-10/db_pwd_nim.sql`
+- **Hasil Pengujian:** Berkas SQL berhasil diekspor dari phpMyAdmin menggunakan metode Quick dan telah ditempatkan ke dalam direktori `pertemuan-10\`.
