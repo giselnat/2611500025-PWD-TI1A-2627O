@@ -131,3 +131,6 @@ VALUES
 ## G.3. Memeriksa Berkas Hasil Ekspor
 
 - **Hasil Pemeriksaan:** Berkas `db_pwd_nim.sql` telah diperiksa menggunakan VS Code. Perintah `CREATE TABLE` beserta kesembilan atribut tabel `tbl_kontak_nim` dan perintah `INSERT INTO` yang memuat seluruh data awal dari Bagian F telah tercantum lengkap dan sesuai.
+
+## Pengujian Akhir
+Memeriksa kembali hasil analisis dan struktur tabel, jalankan pemeriksaan basis data melalui phpMyAdmin, memastikan data awal tersimpan, serta meemriksa kelengkapan berkas ekspor SQL. Dan meemastikan artefak P9 tetap tidak berubah
