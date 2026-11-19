@@ -114,3 +114,6 @@ VALUES
 # F.3. Memeriksa Data Menggunakan Fasilitas Browse
 
 - **Hasil Pemeriksaan:** Seluruh data awal dari langkah F.1 dan F.2 telah ditampilkan pada tab **Browse** tabel `tbl_kontak_nim`. Nilai setiap atribut lengkap sesuai input, kolom `id` terisi secara otomatis (`AUTO_INCREMENT`), dan kolom `minat` ditampilkan sebagai teks dengan benar.
+## F.4. Memeriksa Kesesuaian Data dan Memperbaiki Ketidaksesuaian
+
+- **Hasil Pemeriksaan:** Seluruh baris data pada tabel `tbl_kontak_nim` telah divalidasi berdasarkan aturan atribut formulir P9 (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`). Seluruh nilai telah sesuai (atau telah diperbaiki melalui fasilitas **Edit** pada phpMyAdmin) dan terverifikasi kembali di tab **Browse**.
