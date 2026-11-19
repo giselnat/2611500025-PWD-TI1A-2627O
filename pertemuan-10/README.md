@@ -117,3 +117,9 @@ VALUES
 ## F.4. Memeriksa Kesesuaian Data dan Memperbaiki Ketidaksesuaian
 
 - **Hasil Pemeriksaan:** Seluruh baris data pada tabel `tbl_kontak_nim` telah divalidasi berdasarkan aturan atribut formulir P9 (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`). Seluruh nilai telah sesuai (atau telah diperbaiki melalui fasilitas **Edit** pada phpMyAdmin) dan terverifikasi kembali di tab **Browse**.
+
+## G.1. Menentukan Pengaturan Ekspor
+
+- **Basis Data yang Diekspor:** `db_pwd_nim`
+- **Export Method:** `Quick`
+- **Format:** `SQL`
