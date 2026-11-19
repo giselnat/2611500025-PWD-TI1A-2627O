@@ -128,3 +128,6 @@ VALUES
 - **Nama Berkas:** `db_pwd_nim.sql`
 - **Lokasi Penyimpanan:** `pertemuan-10/db_pwd_nim.sql`
 - **Hasil Pengujian:** Berkas SQL berhasil diekspor dari phpMyAdmin menggunakan metode Quick dan telah ditempatkan ke dalam direktori `pertemuan-10\`.
+## G.3. Memeriksa Berkas Hasil Ekspor
+
+- **Hasil Pemeriksaan:** Berkas `db_pwd_nim.sql` telah diperiksa menggunakan VS Code. Perintah `CREATE TABLE` beserta kesembilan atribut tabel `tbl_kontak_nim` dan perintah `INSERT INTO` yang memuat seluruh data awal dari Bagian F telah tercantum lengkap dan sesuai.
