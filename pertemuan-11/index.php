@@ -1,19 +1,26 @@
 <?php
-#P11
-require_once("koneksi.php");
+require 'koneksi.php'; // Sesuaikan dengan baris pemanggilan koneksi.php di filemu
+
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
-$sql="SELECT * FROM tbl_kontak_2611500025";
+$sql = "SELECT * FROM tbl_kontak_2611500025";
 $hasil = mysqli_query($koneksi, $sql);
+
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
     die("Kueri SELECT gagal dijalankan.");
+}
+
 // P11: Mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
-	var_dump($dataKontak);
-echo "</pre>";
 }
+
+// P11: Pengujian sementara hasil pengambilan data.
+// echo "<pre>";
+// var_dump($dataKontak);
+// echo "</pre>";
+?>
 
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
@@ -273,6 +280,30 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
+			<article id="hasilKontak" class="submission-result" aria-live="polite">
+<h3>Data Kontak dari Basis Data</h3>
+<?php if (count($dataKontak) > 0): ?>
+<!-- Perulangan foreach untuk menampilkan data kontak. -->
+<?php foreach ($dataKontak as $data): ?>
+<section>
+<!-- Data kontak ditampilkan di sini. -->
+<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+<p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+<p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+<p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+<p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+<p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+</section>
+<?php endforeach; ?>
+<?php else: ?>
+<p>Belum ada data kontak yang tersimpan.</p>
+<?php endif; ?>
+</section>
+<?php if (isset($_SESSION["form_data"])): ?>
+	
 			<?php if (isset($_SESSION["form_data"])): ?>
 				<?php
 				// Larik asosiatif untuk menghubungkan nama field dengan label.

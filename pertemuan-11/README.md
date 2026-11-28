@@ -48,3 +48,10 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Pengujian menggunakan `var_dump($dataKontak)` berhasil menampilkan data kontak sebanyak ... baris.
 - Struktur larik memiliki indeks asosiatif sesuai kolom tabel (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`).
 - Kode `var_dump()` telah dinonaktifkan kembali setelah pemeriksaan selesai.
+22. ### G. Menampilkan Data Kontak dari Basis Data
+- Mengganti penyajian data berbasis `$_SESSION` pada `<article id="hasilKontak">` dengan data dari larik `$dataKontak`.
+- Menggunakan percabangan `if (count($dataKontak) > 0)` dan perulangan `foreach` untuk menampilkan seluruh atribut data (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) yang diamankan dengan `bersihkan()` serta `nl2br()` untuk kolom `pesan`.
+- **Hasil Pengujian:**
+  1. Saat tabel `tbl_kontak_2611500025` berisi data: Seluruh data kontak berhasil tampil sesuai urutan dan format baris baru pada pesan berfungsi dengan baik.
+  2. Saat tabel `tbl_kontak_nim` dikosongkan (`TRUNCATE`): Halaman menampilkan pesan `"Belum ada data kontak yang tersimpan."`.
+  3. Data awal telah dimasukkan kembali ke tabel `tbl_kontak_2611500025`.
