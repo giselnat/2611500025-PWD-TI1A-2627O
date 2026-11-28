@@ -28,3 +28,6 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - **URL Pengujian:** `http://localhost/pwd/2611500025-PWD-TI1A-2627O/pertemuan-11`
 - **Hasil Aktual:** Halaman utama (`index.php`) berhasil ditampilkan dengan normal tanpa pesan `"Koneksi ke basis data gagal."`.
 - **Galat & Perbaikan:** Tidak ditemukan galat selama pengujian integrasi.
+15. ## Tahap E.5 - Ringkasan Hasil Integrasi P11
+- **Alur Pemuatan:** `index.php` memanggil `fungsi.php` lalu `koneksi.php` menggunakan `require_once()`. Berkas `koneksi.php` menginisialisasi objek koneksi ke basis data `db_pwd_nim` ke dalam variabel `$koneksi` dan langsung menghentikan eksekusi dengan `die()` apabila koneksi gagal.
+- **Status Akhir:** Seluruh tahapan integrasi dan pengujian berjalan sukses, halaman utama dapat diakses, dan seluruh riwayat perubahan telah direkam ke repositori GitHub.
