@@ -38,3 +38,7 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Menambahkan kueri `$sql = "SELECT * FROM tbl_kontak_nim";` pada berkas `index.php` untuk mengambil seluruh data kontak dari tabel `tbl_kontak_2611500025` pada basis data `db_pwd_2611500025`.
 18. ### F.3. Menjalankan Kueri Menggunakan mysqli_query()
 - Menjalankan kueri menggunakan fungsi `mysqli_query($koneksi, $sql)` dan menampung hasilnya pada variabel `$hasil`.
+19. ### F.4. Memeriksa dan Menguji Keberhasilan Kueri SELECT
+- Menambahkan pemeriksaan `if (!$hasil)` dengan `die("Kueri SELECT gagal dijalankan.");`.
+- Hasil pengujian gagal (nama tabel diubah ke `tbl_tabel_tidak_tersedia`): pesan kesalahan tampil dan proses berhenti.
+- Hasil pengujian berhasil (nama tabel dikembalikan ke `tbl_kontak_2611500025`): tidak ada pesan kesalahan.
