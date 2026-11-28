@@ -15,3 +15,6 @@ if .
 9. Memastikan parameter $database telah dikembalikan ke nama basis data yang benar. Akses kembali koneksi.php untuk memeriksa bahwa pesan kegagalan tidak lagi muncul. Catat hasil pengujian kegagalan dan pemulihan koneksi pada pertemuan - 11 \ README.md.
 10. Mencatat proses pembuatan berkas koneksi, parameter yang
 digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan koneksi.
+## Tahap E.1 - Persiapan Pemuatan Berkas Koneksi
+- Berkas `koneksi.php` telah dipastikan berada pada direktori yang sama dengan `index.php` (`pertemuan-11/`).
+- Sintaks `require_once("koneksi.php");` siap digunakan untuk memuat koneksi tanpa pemuatan ganda.
