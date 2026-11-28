@@ -1,17 +1,9 @@
 <?php
 // Konfigurasi koneksi ke basis data MySQL.
-$host = "localhost";
-$user = "root";
-$password = "";
-$database = "db_pwd_2611500025";
-
-
-<?php
-// Konfigurasi koneksi ke basis data MySQL.
 $host     = "localhost";
 $user     = "root";
 $password = "";
-$database = "db_pwd_2611500025"; // Ganti 'nim' dengan NIM Anda
+$database = "db_tidak_tersedia"; // Ganti 'nim' dengan NIM Anda
 
 // Membuat koneksi PHP dengan MySQL menggunakan MySQLi.
 mysqli_report(MYSQLI_REPORT_OFF);
