@@ -36,3 +36,5 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Ketersediaan tabel `tbl_kontak_nim` di dalam basis data `db_pwd_2611500025` telah diverifikasi melalui phpMyAdmin.
 17. ### F.2. Menentukan Kueri SELECT pada Tabel Kontak
 - Menambahkan kueri `$sql = "SELECT * FROM tbl_kontak_nim";` pada berkas `index.php` untuk mengambil seluruh data kontak dari tabel `tbl_kontak_2611500025` pada basis data `db_pwd_2611500025`.
+18. ### F.3. Menjalankan Kueri Menggunakan mysqli_query()
+- Menjalankan kueri menggunakan fungsi `mysqli_query($koneksi, $sql)` dan menampung hasilnya pada variabel `$hasil`.
