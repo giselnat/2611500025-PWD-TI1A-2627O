@@ -6,6 +6,9 @@
 5. Mencoba menentukan parameter koneksi basis data P11
 6. Memeriksa hasil pemanggilan fungsi koneksi dan menangani kondisi kegagalan menggunakan percabangan
 if .
-7. - **Berkas:** `koneksi.php`
-   - **Status Koneksi:** Berhasil (halaman tampil kosong tanpa pesan error saat diakses melalui browser).
-   - **Keterangan:** Parameter `$host`, `$user`, `$password`, dan `$database` (`db_pwd_nim`) sesuai dengan konfigurasi MySQL lokal, serta urutan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()` telah diverifikasi.
+7. **Berkas:** `koneksi.php`
+   **Status Koneksi:** Berhasil (halaman tampil kosong tanpa pesan error saat diakses melalui browser).
+   **Keterangan:** Parameter `$host`, `$user`, `$password`, dan `$database` (`db_pwd_nim`) sesuai dengan konfigurasi MySQL lokal, serta urutan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()` telah diverifikasi.
+8. **Berkas Pengujian:** `uji_koneksi.php` (berkas sementara)
+   **Hasil Aktual:** Peramban menampilkan pesan `"Koneksi ke basis data berhasil."` tanpa error.
+   **Status Akhir:** Berkas sementara `uji_koneksi.php` telah dihapus setelah pengujian selesai.
