@@ -31,3 +31,8 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 15. ## Tahap E.5 - Ringkasan Hasil Integrasi P11
 - **Alur Pemuatan:** `index.php` memanggil `fungsi.php` lalu `koneksi.php` menggunakan `require_once()`. Berkas `koneksi.php` menginisialisasi objek koneksi ke basis data `db_pwd_nim` ke dalam variabel `$koneksi` dan langsung menghentikan eksekusi dengan `die()` apabila koneksi gagal.
 - **Status Akhir:** Seluruh tahapan integrasi dan pengujian berjalan sukses, halaman utama dapat diakses, dan seluruh riwayat perubahan telah direkam ke repositori GitHub.
+16. ## Tahap F.2 - Menentukan Kueri SELECT
+- Kueri `$sql = "SELECT * FROM tbl_kontak_nim";` telah ditambahkan pada `index.php` setelah pemanggilan `koneksi.php`.
+- Ketersediaan tabel `tbl_kontak_nim` di dalam basis data `db_pwd_2611500025` telah diverifikasi melalui phpMyAdmin.
+17. ### F.2. Menentukan Kueri SELECT pada Tabel Kontak
+- Menambahkan kueri `$sql = "SELECT * FROM tbl_kontak_nim";` pada berkas `index.php` untuk mengambil seluruh data kontak dari tabel `tbl_kontak_2611500025` pada basis data `db_pwd_2611500025`.
