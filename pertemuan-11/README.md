@@ -13,3 +13,5 @@ if .
    **Hasil Aktual:** Peramban menampilkan pesan `"Koneksi ke basis data berhasil."` tanpa error.
    **Status Akhir:** Berkas sementara `uji_koneksi.php` telah dihapus setelah pengujian selesai.
 9. Memastikan parameter $database telah dikembalikan ke nama basis data yang benar. Akses kembali koneksi.php untuk memeriksa bahwa pesan kegagalan tidak lagi muncul. Catat hasil pengujian kegagalan dan pemulihan koneksi pada pertemuan - 11 \ README.md.
+10. Mencatat proses pembuatan berkas koneksi, parameter yang
+digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan koneksi.
