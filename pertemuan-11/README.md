@@ -24,3 +24,7 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 13. ## Tahap E.3 - Pemeriksaan Alur Ketersediaan Koneksi
 - Alur eksekusi telah diverifikasi: `index.php` memuat `koneksi.php` di awal skrip sehingga variabel `$koneksi` tersedia untuk operasi basis data berikutnya.
 - Penanganan kegagalan koneksi (`if (!$koneksi)`) tetap terpusat di dalam `koneksi.php` sehingga tidak terjadi duplikasi pengecekan pada `index.php`.
+14. ## Tahap E.4 - Pengujian Integrasi PHP dengan MySQL
+- **URL Pengujian:** `http://localhost/pwd/2611500025-PWD-TI1A-2627O/pertemuan-11`
+- **Hasil Aktual:** Halaman utama (`index.php`) berhasil ditampilkan dengan normal tanpa pesan `"Koneksi ke basis data gagal."`.
+- **Galat & Perbaikan:** Tidak ditemukan galat selama pengujian integrasi.
