@@ -55,3 +55,7 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
   1. Saat tabel `tbl_kontak_2611500025` berisi data: Seluruh data kontak berhasil tampil sesuai urutan dan format baris baru pada pesan berfungsi dengan baik.
   2. Saat tabel `tbl_kontak_nim` dikosongkan (`TRUNCATE`): Halaman menampilkan pesan `"Belum ada data kontak yang tersimpan."`.
   3. Data awal telah dimasukkan kembali ke tabel `tbl_kontak_2611500025`.
+  23. ### H. Ekspor Basis Data Praktikum
+- Melakukan ekspor basis data `db_pwd_nim` melalui phpMyAdmin menggunakan metode **Quick** dengan format **SQL**.
+- Menyimpan berkas hasil ekspor dengan nama `db_pwd_nim.sql` ke dalam direktori `pertemuan-11/`.
+- **Hasil Pengujian:** Berkas `db_pwd_nim.sql` telah diperiksa menggunakan VS Code dan terbukti memuat struktur tabel (`CREATE TABLE tbl_kontak_nim`) beserta data kontak (`INSERT INTO tbl_kontak_2611500025`).
