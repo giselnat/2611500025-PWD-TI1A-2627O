@@ -44,3 +44,7 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Hasil pengujian berhasil (nama tabel dikembalikan ke `tbl_kontak_2611500025`): tidak ada pesan kesalahan.
 20. ### F.5. Mengambil Hasil Kueri Menggunakan mysqli_fetch_assoc()
 - Mengambil seluruh baris hasil kueri secara bertahap menggunakan perulangan `while` dan `mysqli_fetch_assoc($hasil)` ke dalam larik asosiatif `$dataKontak`.
+21. ### F.6. Memeriksa Hasil Pengambilan Data
+- Pengujian menggunakan `var_dump($dataKontak)` berhasil menampilkan data kontak sebanyak ... baris.
+- Struktur larik memiliki indeks asosiatif sesuai kolom tabel (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`).
+- Kode `var_dump()` telah dinonaktifkan kembali setelah pemeriksaan selesai.

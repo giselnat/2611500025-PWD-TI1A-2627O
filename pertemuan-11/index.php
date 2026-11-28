@@ -7,7 +7,14 @@ $hasil = mysqli_query($koneksi, $sql);
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
     die("Kueri SELECT gagal dijalankan.");
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+    $dataKontak[] = $baris;
+	var_dump($dataKontak);
+echo "</pre>";
 }
+
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
