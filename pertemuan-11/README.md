@@ -42,3 +42,5 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Menambahkan pemeriksaan `if (!$hasil)` dengan `die("Kueri SELECT gagal dijalankan.");`.
 - Hasil pengujian gagal (nama tabel diubah ke `tbl_tabel_tidak_tersedia`): pesan kesalahan tampil dan proses berhenti.
 - Hasil pengujian berhasil (nama tabel dikembalikan ke `tbl_kontak_2611500025`): tidak ada pesan kesalahan.
+20. ### F.5. Mengambil Hasil Kueri Menggunakan mysqli_fetch_assoc()
+- Mengambil seluruh baris hasil kueri secara bertahap menggunakan perulangan `while` dan `mysqli_fetch_assoc($hasil)` ke dalam larik asosiatif `$dataKontak`.
