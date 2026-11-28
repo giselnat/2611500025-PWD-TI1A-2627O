@@ -4,3 +4,8 @@
 3. Memeriksa kesiapan basis data dan tabel kontak P11
 4. Menambahkan konfigurasi koneksi database pada koneksi.php
 5. Mencoba menentukan parameter koneksi basis data P11
+6. Memeriksa hasil pemanggilan fungsi koneksi dan menangani kondisi kegagalan menggunakan percabangan
+if .
+7. - **Berkas:** `koneksi.php`
+   - **Status Koneksi:** Berhasil (halaman tampil kosong tanpa pesan error saat diakses melalui browser).
+   - **Keterangan:** Parameter `$host`, `$user`, `$password`, dan `$database` (`db_pwd_nim`) sesuai dengan konfigurasi MySQL lokal, serta urutan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()` telah diverifikasi.
