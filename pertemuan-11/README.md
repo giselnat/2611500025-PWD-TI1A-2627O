@@ -8,7 +8,7 @@
 if .
 7. **Berkas:** `koneksi.php`
    **Status Koneksi:** Berhasil (halaman tampil kosong tanpa pesan error saat diakses melalui browser).
-   **Keterangan:** Parameter `$host`, `$user`, `$password`, dan `$database` (`db_pwd_nim`) sesuai dengan konfigurasi MySQL lokal, serta urutan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()` telah diverifikasi.
+   **Keterangan:** Parameter `$host`, `$user`, `$password`, dan `$database` (`db_pwd_2611500025`) disesuaikan dengan konfigurasi MySQL lokal, serta urutan `mysqli_report(MYSQLI_REPORT_OFF)` dan `mysqli_connect()` telah diverifikasi.
 8. **Berkas Pengujian:** `uji_koneksi.php` (berkas sementara)
    **Hasil Aktual:** Peramban menampilkan pesan `"Koneksi ke basis data berhasil."` tanpa error.
    **Status Akhir:** Berkas sementara `uji_koneksi.php` telah dihapus setelah pengujian selesai.
@@ -25,17 +25,17 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Alur eksekusi telah diverifikasi: `index.php` memuat `koneksi.php` di awal skrip sehingga variabel `$koneksi` tersedia untuk operasi basis data berikutnya.
 - Penanganan kegagalan koneksi (`if (!$koneksi)`) tetap terpusat di dalam `koneksi.php` sehingga tidak terjadi duplikasi pengecekan pada `index.php`.
 14. ## Tahap E.4 - Pengujian Integrasi PHP dengan MySQL
-- **URL Pengujian:** `http://localhost/pwd/2611500025-PWD-TI1A-2627O/pertemuan-11`
+- **URL Pengujian:** `http://localhost/pwd/2627/ti1a/2611500025-PWD-TI1A-2627O/pertemuan-11/`
 - **Hasil Aktual:** Halaman utama (`index.php`) berhasil ditampilkan dengan normal tanpa pesan `"Koneksi ke basis data gagal."`.
 - **Galat & Perbaikan:** Tidak ditemukan galat selama pengujian integrasi.
 15. ## Tahap E.5 - Ringkasan Hasil Integrasi P11
-- **Alur Pemuatan:** `index.php` memanggil `fungsi.php` lalu `koneksi.php` menggunakan `require_once()`. Berkas `koneksi.php` menginisialisasi objek koneksi ke basis data `db_pwd_nim` ke dalam variabel `$koneksi` dan langsung menghentikan eksekusi dengan `die()` apabila koneksi gagal.
+- **Alur Pemuatan:** `index.php` memanggil `fungsi.php` lalu `koneksi.php` menggunakan `require_once()`. Berkas `koneksi.php` menginisialisasi koneksi ke basis data `db_pwd_2611500025` ke dalam variabel `$koneksi` dan menghentikan eksekusi dengan pesan jika koneksi gagal.
 - **Status Akhir:** Seluruh tahapan integrasi dan pengujian berjalan sukses, halaman utama dapat diakses, dan seluruh riwayat perubahan telah direkam ke repositori GitHub.
 16. ## Tahap F.2 - Menentukan Kueri SELECT
-- Kueri `$sql = "SELECT * FROM tbl_kontak_nim";` telah ditambahkan pada `index.php` setelah pemanggilan `koneksi.php`.
-- Ketersediaan tabel `tbl_kontak_nim` di dalam basis data `db_pwd_2611500025` telah diverifikasi melalui phpMyAdmin.
+- Kueri `$sql = "SELECT * FROM tbl_kontak_2611500025";` telah ditambahkan pada `index.php` setelah pemanggilan `koneksi.php`.
+- Ketersediaan tabel `tbl_kontak_2611500025` di dalam basis data `db_pwd_2611500025` telah diverifikasi melalui phpMyAdmin.
 17. ### F.2. Menentukan Kueri SELECT pada Tabel Kontak
-- Menambahkan kueri `$sql = "SELECT * FROM tbl_kontak_nim";` pada berkas `index.php` untuk mengambil seluruh data kontak dari tabel `tbl_kontak_2611500025` pada basis data `db_pwd_2611500025`.
+- Menambahkan kueri `$sql = "SELECT * FROM tbl_kontak_2611500025";` pada berkas `index.php` untuk mengambil seluruh data kontak dari tabel `tbl_kontak_2611500025` pada basis data `db_pwd_2611500025`.
 18. ### F.3. Menjalankan Kueri Menggunakan mysqli_query()
 - Menjalankan kueri menggunakan fungsi `mysqli_query($koneksi, $sql)` dan menampung hasilnya pada variabel `$hasil`.
 19. ### F.4. Memeriksa dan Menguji Keberhasilan Kueri SELECT
@@ -49,13 +49,18 @@ digunakan, implementasi MySQLi, serta hasil pengujian keberhasilan dan kegagalan
 - Struktur larik memiliki indeks asosiatif sesuai kolom tabel (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`).
 - Kode `var_dump()` telah dinonaktifkan kembali setelah pemeriksaan selesai.
 22. ### G. Menampilkan Data Kontak dari Basis Data
-- Mengganti penyajian data berbasis `$_SESSION` pada `<article id="hasilKontak">` dengan data dari larik `$dataKontak`.
+- Mengganti penyajian data kontak pada `<article id="hasilKontak">` dengan data dari larik `$dataKontak`; data formulir sementara tetap ditampilkan terpisah dari session.
 - Menggunakan percabangan `if (count($dataKontak) > 0)` dan perulangan `foreach` untuk menampilkan seluruh atribut data (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) yang diamankan dengan `bersihkan()` serta `nl2br()` untuk kolom `pesan`.
 - **Hasil Pengujian:**
   1. Saat tabel `tbl_kontak_2611500025` berisi data: Seluruh data kontak berhasil tampil sesuai urutan dan format baris baru pada pesan berfungsi dengan baik.
-  2. Saat tabel `tbl_kontak_nim` dikosongkan (`TRUNCATE`): Halaman menampilkan pesan `"Belum ada data kontak yang tersimpan."`.
+  2. Saat tabel `tbl_kontak_2611500025` dikosongkan (`TRUNCATE`): Halaman menampilkan pesan `"Belum ada data kontak yang tersimpan."`.
   3. Data awal telah dimasukkan kembali ke tabel `tbl_kontak_2611500025`.
   23. ### H. Ekspor Basis Data Praktikum
-- Melakukan ekspor basis data `db_pwd_nim` melalui phpMyAdmin menggunakan metode **Quick** dengan format **SQL**.
-- Menyimpan berkas hasil ekspor dengan nama `db_pwd_nim.sql` ke dalam direktori `pertemuan-11/`.
-- **Hasil Pengujian:** Berkas `db_pwd_nim.sql` telah diperiksa menggunakan VS Code dan terbukti memuat struktur tabel (`CREATE TABLE tbl_kontak_nim`) beserta data kontak (`INSERT INTO tbl_kontak_2611500025`).
+- Melakukan ekspor basis data `db_pwd_2611500025` melalui phpMyAdmin menggunakan metode **Quick** dengan format **SQL**.
+- Menyimpan berkas hasil ekspor di direktori `pertemuan-11/`.
+- **Hasil Pengujian:** Berkas SQL memuat struktur dan data tabel `tbl_kontak_2611500025`.
+
+### Perbaikan error localhost
+- Menyamakan nama basis data dan tabel pada konfigurasi, kueri `SELECT`, serta berkas SQL: `db_pwd_2611500025` dan `tbl_kontak_2611500025`.
+- Memuat `fungsi.php`, memulai session sebelum keluaran, dan menjaga blok pemrosesan PHP tetap berada di dalam tag PHP.
+- Memperbaiki penutup elemen hasil kontak dan menampilkan detail error koneksi/kueri saat terjadi kegagalan.

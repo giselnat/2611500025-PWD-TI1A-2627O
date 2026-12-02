@@ -24,11 +24,11 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Struktur dari tabel `tbl_kontak_ 2611500025 .`
+-- Struktur dari tabel `tbl_kontak_2611500025`
 --
 
-CREATE TABLE `tbl_kontak_ 2611500025 .` (
-  `id` int NOT NULL,
+CREATE TABLE `tbl_kontak_2611500025` (
+  `id` int NOT NULL AUTO_INCREMENT,
   `nama` varchar(50) NOT NULL,
   `email` varchar(255) NOT NULL,
   `semester` tinyint NOT NULL,
@@ -40,32 +40,32 @@ CREATE TABLE `tbl_kontak_ 2611500025 .` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Dumping data untuk tabel `tbl_kontak_ 2611500025 .`
+-- Dumping data untuk tabel `tbl_kontak_2611500025`
 --
 
-INSERT INTO `tbl_kontak_ 2611500025 .` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
+INSERT INTO `tbl_kontak_2611500025` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
 (1, 'Giselle Anastasia', '2611500025@mahasiswa.atmaluhur.ac.id', 1, '2026-11-19', 'Saran', 'HTML,CSS', 'TI', 'Saya akan lebih giat belajar lagi'),
 (2, 'Giselle Anastasia', '2611500025@mahasiswa.atmaluhur.ac.id', 2, '2026-11-19', 'Saran', 'HTML,CSS', 'TI', 'Saya ingin belajar pemrograman web');
 
 --
--- Indeks untuk tabel yang dibuang
+-- Indeks untuk tabel kontak
 --
 
 --
--- Indeks untuk tabel `tbl_kontak_ 2611500025 .`
+-- Indeks untuk tabel `tbl_kontak_2611500025`
 --
-ALTER TABLE `tbl_kontak_ 2611500025 .`
+ALTER TABLE `tbl_kontak_2611500025`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT untuk tabel yang dibuang
+-- AUTO_INCREMENT untuk tabel kontak
 --
 
 --
--- AUTO_INCREMENT untuk tabel `tbl_kontak_ 2611500025 .`
+-- AUTO_INCREMENT untuk tabel `tbl_kontak_2611500025`
 --
-ALTER TABLE `tbl_kontak_ 2611500025 .`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+ALTER TABLE `tbl_kontak_2611500025`
+  AUTO_INCREMENT=3;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

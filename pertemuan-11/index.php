@@ -1,13 +1,16 @@
 <?php
-require 'koneksi.php'; // Sesuaikan dengan baris pemanggilan koneksi.php di filemu
+#dimatikan pada P11
+#session_start();
+
+require_once"fungsi.php";
+require_once "koneksi.php";
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2611500025";
 $hasil = mysqli_query($koneksi, $sql);
-
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
-    die("Kueri SELECT gagal dijalankan.");
+    die("Kueri SELECT gagal dijalankan: " . mysqli_error($koneksi));
 }
 
 // P11: Mengambil hasil kueri sebagai larik asosiatif.
@@ -20,8 +23,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 // echo "<pre>";
 // var_dump($dataKontak);
 // echo "</pre>";
-?>
-
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -301,10 +302,9 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 <?php else: ?>
 <p>Belum ada data kontak yang tersimpan.</p>
 <?php endif; ?>
-</section>
+</article>
 <?php if (isset($_SESSION["form_data"])): ?>
 	
-			<?php if (isset($_SESSION["form_data"])): ?>
 				<?php
 				// Larik asosiatif untuk menghubungkan nama field dengan label.
 				/*
@@ -320,7 +320,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					"prodi"       => "Program Studi",
 				];
 				?>
-				<article id="hasilKontak" class="submission-result" aria-live="polite">
+				<article id="hasilFormulir" class="submission-result" aria-live="polite">
 					<h3>Data Formulir yang Dikirim</h3>
 
 					<?php foreach ($labelMap as $key => $label): ?>
@@ -348,7 +348,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
 					<p><strong>Pesan:</strong> <?= nl2br(bersihkan($_SESSION["form_data"]["pesan"])); ?></p>
 				</article>
-			<?php endif; ?>
+		<?php endif; ?>
 		</section>
 	</main>
 
