@@ -1,6 +1,7 @@
 <?php
-#dimatikan pada P11
-#session_start();
+session_start(); # P12
+require_once("fungsi.php");
+require_once("koneksi.php"); # P11
 
 require_once"fungsi.php";
 require_once "koneksi.php";
@@ -23,6 +24,8 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 // echo "<pre>";
 // var_dump($dataKontak);
 // echo "</pre>";
+
+$sql = "INSERT INTO tbl_kontak_nim (nama) VALUES ('$nama')";
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
