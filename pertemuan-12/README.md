@@ -38,3 +38,9 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
 - **Hasil Pemeriksaan:**
   - Nama tabel (`tbl_kontak_2611500025`) dan 8 nama kolom (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) sudah sesuai dengan struktur di phpMyAdmin.
   - Jumlah *placeholder* (`?`) berjumlah 8 buah, cocok dengan jumlah kolom yang diisi (kolom `id` dikecualikan karena `AUTO_INCREMENT`).
+  10. # E.2. Menyiapkan Statement Menggunakan `mysqli_prepare()`
+- **Implementasi:** Memanggil `mysqli_prepare($koneksi, $sqlInsert)` dan menyimpan hasilnya ke variabel `$stmt` di dalam blok `if (empty($errors))`.
+- **Hasil Pemeriksaan:**
+  - Parameter pertama menggunakan `$koneksi` dari `koneksi.php` dan parameter kedua menggunakan `$sqlInsert`.
+  - Percabangan `if ($stmt)` berjalan normal saat struktur SQL dan nama tabel benar.
+  - Percabangan `else` berhasil diuji (dengan simulasi nama tabel salah) dan menyimpan pesan `"Kueri penyimpanan data gagal disiapkan."` beserta `$oldInput` ke dalam `$_SESSION`.

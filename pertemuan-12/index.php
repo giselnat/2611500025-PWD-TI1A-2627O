@@ -94,6 +94,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	// Menggabungkan pilihan minat menjadi satu teks.
 	$minat = implode(", ", $minatValid);
 
+	// E1 Menyiapkan kueri INSERT.
+$sqlInsert = "INSERT INTO tbl_kontak_2611500025
+
+(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+// E.2: Menyiapkan statement menggunakan mysqli_prepare()
+        $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+        if ($stmt) {
+		// Pengikatan parameter dan eksekusi statement.
+		} else {
+		$_SESSION["form_errors"] = [
+		"Kueri penyimpanan data gagal disiapkan."
+		];
+		$_SESSION["old_input"] = $oldInput;
+		unset($_SESSION["status_validasi"]);
+		}
+
 	// Tahap penyimpanan ke database (D6) nanti ditaruh di dalam if (empty($errors)) di bawah ini:
 	if (empty($errors)) {
 		// Siap untuk proses INSERT Prepared Statement pada tahap modul berikutnya
@@ -287,7 +306,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				</div>
 			<?php endif; ?>
 
-			<form id="contactForm" class="js-contact-form" data-validation="contact-test" action="index.php#contact" method="post" novalidate>
+			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php#contact" method="post" novalidate>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
 					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
