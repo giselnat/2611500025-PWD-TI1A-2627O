@@ -20,3 +20,7 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
   - Pesan kosong / `> 300` karakter → Muncul pesan error pesan.
 - **Uji Input Benar (Positif):**
   - Mengisi seluruh formulir sesuai aturan → Lolos validasi tanpa pesan error.
+  7. ## D.5. Mengolah Pilihan Checkbox dan Menyiapkan Nilai Data
+- **Uji Tanpa Pilihan:** Mengirim formulir tanpa mencentang *checkbox* → Ditolak, muncul pesan error *"Pilih minimal satu topik yang diminati."*
+- **Uji Satu Pilihan:** Mencentang satu topik (`HTML`) → Lolos validasi, nilai `$minat` tersimpan sebagai `"HTML"`.
+- **Uji Dua Pilihan:** Mencentang dua topik (`HTML` dan `CSS`) → Lolos validasi, fungsi `implode(", ", $minatValid)` menggabungkan keduanya menjadi `"HTML, CSS"`.
