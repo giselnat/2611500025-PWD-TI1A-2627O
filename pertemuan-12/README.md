@@ -76,3 +76,27 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
 - **Hasil Pemeriksaan Penanganan Kegagalan Eksekusi:**
   - Kondisi kegagalan eksekusi `mysqli_stmt_execute()` tidak direproduksi agar struktur tabel dan data praktikum tetap terjaga.
   - Berdasarkan pemeriksaan kode pada blok `else` di `pertemuan-12/index.php`, aplikasi telah menyiapkan penanganan kegagalan dengan menyimpan pesan `"Data gagal disimpan ke database."` ke `$_SESSION["form_errors"]`, menyimpan masukan sebelumnya ke `$_SESSION["old_input"]`, serta menghapus `$_SESSION["status_validasi"]`.
+  15. ## F. Penerapan Post-Redirect-Get (PRG), Flash Message, dan Old Input Value
+
+### 1. Penerapan Pengalihan POST ke GET Menggunakan PRG
+- Menambahkan perintah `header("Location: index.php#contact"); exit;` pada bagian akhir blok pemrosesan `REQUEST_METHOD === "POST"` di `pertemuan-12/index.php` sebelum keluaran HTML dihasilkan.
+- Pola PRG mengalihkan peramban kembali ke halaman dengan metode `GET` sehingga mencegah pengiriman ulang data formulir (*duplicate submission*) ketika pengguna memuat ulang (*refresh*) halaman.
+
+### 2. Penggunaan Session untuk Menyimpan dan Menampilkan Flash Message
+- Pesan keberhasilan disimpan ke `$_SESSION["status_validasi"]` apabila kueri `INSERT` berhasil dijalankan, sedangkan daftar pesan kesalahan disimpan ke `$_SESSION["form_errors"]` apabila validasi atau penyimpanan gagal.
+- Setelah pengalihan `GET`, nilai `$_SESSION["form_errors"]` dan `$_SESSION["status_validasi"]` dibaca ke dalam variabel lokal lalu segera dihapus menggunakan `unset()` agar pesan bersifat sementara (*flash message*—hanya tampil satu kali).
+- Tampilan pesan pada bagian `#contact` menggunakan elemen `.form-feedback-error` dan `.form-feedback-success` serta diamankan menggunakan fungsi `bersihkan()`.
+
+### 3. Penerapan Old Input Value Ketika Validasi atau Penyimpanan Gagal
+- Seluruh nilai masukan formulir disimpan ke dalam array `$oldInput` dan diteruskan ke `$_SESSION["old_input"]` setiap kali validasi PHP gagal maupun ketika proses `mysqli_prepare()` atau `mysqli_stmt_execute()` gagal.
+- Setelah pengalihan `GET`, nilai `$oldInput` diambil kembali untuk mengisi atribut `value` pada input teks/email/angka/tanggal, teks di dalam `<textarea>`, status `checked` pada `radio` dan `checkbox`, serta status `selected` pada `<select>`.
+- Seluruh nilai *old input* yang ditampilkan kembali ke elemen HTML diamankan menggunakan `htmlspecialchars(..., ENT_QUOTES, "UTF-8")` untuk mencegah injeksi karakter khusus maupun skrip XSS.
+
+### 4. Hasil Pengujian PRG, Flash Message, dan Pemulihan Nilai Formulir (F.6)
+- **Pengujian Keberhasilan PRG dan Flash Message:**
+  - Pengiriman formulir dengan data valid berhasil menyimpan tepat satu *record* baru ke tabel `tbl_kontak_2611500025`, mengarahkan peramban kembali ke `index.php#contact`, dan menampilkan pesan `"Data berhasil disimpan ke database."`.
+  - Ketika halaman dimuat ulang (*refresh*), peramban tidak mengirimkan ulang permintaan `POST` (tidak muncul duplikasi data di basis data) dan pesan *flash* otomatis hilang.
+- **Pengujian Validasi PHP dan Old Input Value:**
+  - Atribut formulir diubah sementara menjadi `data-validation="nonaktif"` untuk menonaktifkan validasi sisi klien (JavaScript), kemudian dikirimkan data tidak valid (format email tidak sesuai dan semester di luar rentang 1–14).
+  - Peramban berhasil diarahkan kembali ke halaman formulir, menampilkan daftar pesan kesalahan validasi dari PHP, dan memulihkan seluruh nilai masukan sebelumnya pada setiap elemen formulir.
+  - Atribut formulir telah dikembalikan ke nilai semula, yaitu `data-validation="contact"`.

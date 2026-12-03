@@ -156,6 +156,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	}
 }
 
+// F2 Mengarahkan kembali browser ke halaman GET.
+header("Location: index.php#contact");
+exit;
+
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2611500025";
 $hasil = mysqli_query($koneksi, $sql);
