@@ -287,7 +287,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				</div>
 			<?php endif; ?>
 
-			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php#contact" method="post" novalidate>
+			<form id="contactForm" class="js-contact-form" data-validation="contact-test" action="index.php#contact" method="post" novalidate>
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
 					<input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />

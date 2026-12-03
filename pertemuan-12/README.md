@@ -24,3 +24,12 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
 - **Uji Tanpa Pilihan:** Mengirim formulir tanpa mencentang *checkbox* → Ditolak, muncul pesan error *"Pilih minimal satu topik yang diminati."*
 - **Uji Satu Pilihan:** Mencentang satu topik (`HTML`) → Lolos validasi, nilai `$minat` tersimpan sebagai `"HTML"`.
 - **Uji Dua Pilihan:** Mencentang dua topik (`HTML` dan `CSS`) → Lolos validasi, fungsi `implode(", ", $minatValid)` menggabungkan keduanya menjadi `"HTML, CSS"`.
+8. ## D.6. Menguji Validasi dan Normalisasi Data Formulir
+- **Persiapan Uji:** Mengubah sementara atribut `data-validation="contact"` menjadi `data-validation="contact-test"` pada `<form>` agar validasi `script.js` dilewati dan pengiriman langsung diperiksa oleh PHP.
+- **Uji Data Valid:**
+  - Masukan: Nama `"  Giselle Anastasia  "`, Email `"giselle@kampus.ac.id"`, Semester `"1"`, Tanggal `"2026-12-03"`, Jenis `"pertanyaan"`, Minat `["HTML", "CSS"]`, Prodi `"TI"`, Pesan `"Halo, ini pengujian data valid."`.
+  - Hasil: Spasi pada nama ternormalisasi (`trim`) dan seluruh data lolos validasi PHP tanpa pesan error.
+- **Uji Data Tidak Valid:**
+  - Masukan: Nama `"Gi"`, Email `"giselle-salah"`, Semester `"20"`, Tanggal kosong, tanpa pilihan jenis/minat/prodi, dan pesan kosong.
+  - Hasil: PHP berhasil menangkap seluruh pelanggaran dan menampilkan daftar pesan kesalahan sesuai aturan.
+- **Pasca Uji:** Atribut formulir dikembalikan ke `data-validation="contact"`.
