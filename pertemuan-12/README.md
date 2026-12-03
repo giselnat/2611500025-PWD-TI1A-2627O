@@ -50,3 +50,13 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
   - String format tipe data menggunakan `"ssisssss"` (8 karakter) yang sesuai dengan 8 *placeholder* (`?`) pada kueri `INSERT`.
   - Parameter ke-3 (`semester`) menggunakan tipe data integer (`i`) yang diikat dengan variabel `$semesterValid`, sedangkan 7 parameter lainnya menggunakan tipe string (`s`).
   - Urutan ke-8 variabel (`$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`, `$prodi`, `$pesan`) sudah sesuai dengan urutan kolom pada tabel `tbl_kontak_2611500025`.
+  12. ## E.4. Menjalankan Kueri Menggunakan `mysqli_stmt_execute()`
+- **Implementasi:** Menambahkan pemanggilan `mysqli_stmt_execute($stmt)` setelah `mysqli_stmt_bind_param()` dan memeriksa hasilnya dengan percabangan `if-else`.
+- **Hasil Pemeriksaan:**
+  - Saat data valid dikirim, `mysqli_stmt_execute($stmt)` mengembalikan nilai `true`, menyimpan `"Data berhasil disimpan ke database."` ke `$_SESSION["status_validasi"]`, menghapus `form_errors` dan `old_input`, serta data langsung masuk ke tabel `tbl_kontak_2611500025` di phpMyAdmin.
+  - Blok `else` telah diperiksa dan menangani kegagalan eksekusi dengan menyimpan pesan error serta mempertahankan `$oldInput` ke dalam `$_SESSION`.
+  13. ## E.5. Memeriksa Hasil Eksekusi dan Menutup Statement
+- **Implementasi:** Menambahkan fungsi `mysqli_stmt_close($stmt);` di dalam blok `if ($stmt)` tepat setelah percabangan pemeriksaan `mysqli_stmt_execute($stmt)`.
+- **Hasil Pemeriksaan:**
+  - Urutan alur *Prepared Statement* sudah lengkap dan sesuai: `mysqli_prepare()` → `mysqli_stmt_bind_param()` → `mysqli_stmt_execute()` → pemeriksaan hasil `if-else` → `mysqli_stmt_close($stmt)`.
+  - Pengujian kirim formulir berjalan lancar dan data berhasil tersimpan ke database tanpa error.
