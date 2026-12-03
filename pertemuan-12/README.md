@@ -33,3 +33,8 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
   - Masukan: Nama `"Gi"`, Email `"giselle-salah"`, Semester `"20"`, Tanggal kosong, tanpa pilihan jenis/minat/prodi, dan pesan kosong.
   - Hasil: PHP berhasil menangkap seluruh pelanggaran dan menampilkan daftar pesan kesalahan sesuai aturan.
 - **Pasca Uji:** Atribut formulir dikembalikan ke `data-validation="contact"`.
+9. ## E.1. Menentukan Kueri INSERT pada Tabel Kontak
+- **Implementasi:** Menambahkan kueri `$sqlInsert` di dalam blok `if (empty($errors))` pada `index.php` untuk tabel `tbl_kontak_2611500025`.
+- **Hasil Pemeriksaan:**
+  - Nama tabel (`tbl_kontak_2611500025`) dan 8 nama kolom (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) sudah sesuai dengan struktur di phpMyAdmin.
+  - Jumlah *placeholder* (`?`) berjumlah 8 buah, cocok dengan jumlah kolom yang diisi (kolom `id` dikecualikan karena `AUTO_INCREMENT`).
