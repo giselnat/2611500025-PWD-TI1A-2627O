@@ -44,3 +44,9 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
   - Parameter pertama menggunakan `$koneksi` dari `koneksi.php` dan parameter kedua menggunakan `$sqlInsert`.
   - Percabangan `if ($stmt)` berjalan normal saat struktur SQL dan nama tabel benar.
   - Percabangan `else` berhasil diuji (dengan simulasi nama tabel salah) dan menyimpan pesan `"Kueri penyimpanan data gagal disiapkan."` beserta `$oldInput` ke dalam `$_SESSION`.
+  11. ## E.3. Mengikat Parameter Menggunakan `mysqli_stmt_bind_param()`
+- **Implementasi:** Menambahkan fungsi `mysqli_stmt_bind_param()` di dalam percabangan `if ($stmt)` pada `index.php`.
+- **Hasil Pemeriksaan:**
+  - String format tipe data menggunakan `"ssisssss"` (8 karakter) yang sesuai dengan 8 *placeholder* (`?`) pada kueri `INSERT`.
+  - Parameter ke-3 (`semester`) menggunakan tipe data integer (`i`) yang diikat dengan variabel `$semesterValid`, sedangkan 7 parameter lainnya menggunakan tipe string (`s`).
+  - Urutan ke-8 variabel (`$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`, `$prodi`, `$pesan`) sudah sesuai dengan urutan kolom pada tabel `tbl_kontak_2611500025`.

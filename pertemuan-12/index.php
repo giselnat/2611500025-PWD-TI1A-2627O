@@ -113,6 +113,20 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 		unset($_SESSION["status_validasi"]);
 		}
 
+		// Mengikat nilai ke parameter kueri.
+mysqli_stmt_bind_param(
+$stmt,
+"ssisssss",
+$nama,
+$email,
+$semesterValid,
+$tanggal,
+$jenisPesan,
+$minat,
+$prodi,
+$pesan
+);
+
 	// Tahap penyimpanan ke database (D6) nanti ditaruh di dalam if (empty($errors)) di bawah ini:
 	if (empty($errors)) {
 		// Siap untuk proses INSERT Prepared Statement pada tahap modul berikutnya
