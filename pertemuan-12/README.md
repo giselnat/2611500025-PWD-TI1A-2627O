@@ -9,3 +9,14 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
 - **Skenario Uji:** Mengirim data formulir via metode POST dengan menambahkan spasi berlebih di awal dan akhir pada kolom `nama` (`"   Andi Pratama   "`), `email` (`"  andi@email.com  "`), dan `pesan` (`"   Halo, ini pesan uji coba.   "`).
 - **Hasil yang Diharapkan:** Fungsi `is_string()` memvalidasi tipe data string dan `trim()` menghapus seluruh spasi di awal dan akhir teks.
 - **Hasil Aktual:** Berhasil. Variabel `$nama`, `$email`, dan `$pesan` tersimpan dalam kondisi bersih tanpa spasi berlebih di awal maupun akhir kalimat.
+6. D.4. Validasi Sisi Peladen (Server-Side Validation)
+
+- **Uji Input Salah (Negatif):**
+  - Nama `< 3` karakter (`"AB"`) → Muncul pesan error nama.
+  - Email tanpa `@` (`"budi.com"`) → Muncul pesan error email.
+  - Semester di luar 1–14 (`"15"`) → Muncul pesan error semester.
+  - Tanggal tidak valid (`"2026-02-30"`) → Muncul pesan error tanggal.
+  - Jenis pesan / Prodi di luar pilihan → Muncul pesan error pilihan tidak valid.
+  - Pesan kosong / `> 300` karakter → Muncul pesan error pesan.
+- **Uji Input Benar (Positif):**
+  - Mengisi seluruh formulir sesuai aturan → Lolos validasi tanpa pesan error.
