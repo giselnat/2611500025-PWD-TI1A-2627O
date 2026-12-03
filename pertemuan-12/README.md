@@ -60,3 +60,19 @@ Memastikan basis data db_pwd_nim dan tabel tbl_kontak_nim tersedia, memeriksa ke
 - **Hasil Pemeriksaan:**
   - Urutan alur *Prepared Statement* sudah lengkap dan sesuai: `mysqli_prepare()` → `mysqli_stmt_bind_param()` → `mysqli_stmt_execute()` → pemeriksaan hasil `if-else` → `mysqli_stmt_close($stmt)`.
   - Pengujian kirim formulir berjalan lancar dan data berhasil tersimpan ke database tanpa error.
+  14. ## E.6. Menguji Penyimpanan Data dan Penanganan Kegagalan INSERT
+- **Data Masukan Valid yang Diuji:**
+  - Nama: `Giselle Anastasia`
+  - Email: `giselle@kampus.ac.id`
+  - Semester: `1`
+  - Tanggal Kunjungan: `2026-12-03`
+  - Jenis Pesan: `pertanyaan`
+  - Topik yang Diminati: `HTML, CSS`
+  - Program Studi: `TI`
+  - Pesan: `Pengujian penyimpanan data valid Pertemuan 12.`
+- **Hasil Aktual Pengujian Penyimpanan:**
+  - Pengiriman formulir berhasil dan menampilkan pesan `"Data berhasil disimpan ke database."`.
+  - Berdasarkan pemeriksaan pada phpMyAdmin (`db_pwd_2611500025` → `tbl_kontak_2611500025`), bertambah tepat 1 *record* baru dengan `id` otomatis (`AUTO_INCREMENT`) dan nilai setiap kolom sesuai dengan data yang dikirimkan.
+- **Hasil Pemeriksaan Penanganan Kegagalan Eksekusi:**
+  - Kondisi kegagalan eksekusi `mysqli_stmt_execute()` tidak direproduksi agar struktur tabel dan data praktikum tetap terjaga.
+  - Berdasarkan pemeriksaan kode pada blok `else` di `pertemuan-12/index.php`, aplikasi telah menyiapkan penanganan kegagalan dengan menyimpan pesan `"Data gagal disimpan ke database."` ke `$_SESSION["form_errors"]`, menyimpan masukan sebelumnya ke `$_SESSION["old_input"]`, serta menghapus `$_SESSION["status_validasi"]`.

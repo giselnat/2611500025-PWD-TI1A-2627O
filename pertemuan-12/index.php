@@ -94,56 +94,65 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	// Menggabungkan pilihan minat menjadi satu teks.
 	$minat = implode(", ", $minatValid);
 
-	// E1 Menyiapkan kueri INSERT.
-$sqlInsert = "INSERT INTO tbl_kontak_2611500025
+	// Menyiapkan data input lama untuk session jika terjadi kegagalan.
+	$oldInput = [
+		"nama"        => $nama,
+		"email"       => $email,
+		"semester"    => $semesterForm,
+		"tanggal"     => $tanggal,
+		"jenis_pesan" => $jenisPesan,
+		"minat"       => $minatValid,
+		"prodi"       => $prodi,
+		"pesan"       => $pesan,
+	];
 
-(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-// E.2: Menyiapkan statement menggunakan mysqli_prepare()
-        $stmt = mysqli_prepare($koneksi, $sqlInsert);
-
-        if ($stmt) {
-		// Pengikatan parameter dan eksekusi statement.
-		} else {
-		$_SESSION["form_errors"] = [
-		"Kueri penyimpanan data gagal disiapkan."
-		];
-		$_SESSION["old_input"] = $oldInput;
-		unset($_SESSION["status_validasi"]);
-		}
-
-		// E3 Mengikat nilai ke parameter kueri.
-		mysqli_stmt_bind_param(
-		$stmt,
-		"ssisssss",
-		$nama,
-		$email,
-		$semesterValid,
-		$tanggal,
-		$jenisPesan,
-		$minat,
-		$prodi,
-		$pesan
-		);
-
-		// E4 Menjalankan kueri INSERT.
-if (mysqli_stmt_execute($stmt)) {
-$_SESSION["status_validasi"] =
-"Data berhasil disimpan ke database.";
-unset($_SESSION["form_errors"]);
-unset($_SESSION["old_input"]);
-} else {
-$_SESSION["form_errors"] = [
-"Data gagal disimpan ke database."
-];
-$_SESSION["old_input"] = $oldInput;
-unset($_SESSION["status_validasi"]);
-}
-
-	// Tahap penyimpanan ke database (D6) nanti ditaruh di dalam if (empty($errors)) di bawah ini:
+	// Tahap E: Penyimpanan data ke database jika tidak ada error validasi.
 	if (empty($errors)) {
-		// Siap untuk proses INSERT Prepared Statement pada tahap modul berikutnya
+		// E1: Menyiapkan kueri INSERT.
+		$sqlInsert = "INSERT INTO tbl_kontak_2611500025
+		              (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+		              VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+		// E2: Menyiapkan statement menggunakan mysqli_prepare().
+		$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+		if ($stmt) {
+			// E3: Mengikat nilai ke parameter kueri.
+			mysqli_stmt_bind_param(
+				$stmt,
+				"ssisssss",
+				$nama,
+				$email,
+				$semesterValid,
+				$tanggal,
+				$jenisPesan,
+				$minat,
+				$prodi,
+				$pesan
+			);
+
+			// E4: Menjalankan kueri INSERT.
+			if (mysqli_stmt_execute($stmt)) {
+				$_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+				unset($_SESSION["form_errors"]);
+				unset($_SESSION["old_input"]);
+			} else {
+				$_SESSION["form_errors"] = [
+					"Data gagal disimpan ke database."
+				];
+				$_SESSION["old_input"] = $oldInput;
+				unset($_SESSION["status_validasi"]);
+			}
+
+			// E5: Menutup statement setelah proses eksekusi & pemeriksaan selesai.
+			mysqli_stmt_close($stmt);
+		} else {
+			$_SESSION["form_errors"] = [
+				"Kueri penyimpanan data gagal disiapkan: " . mysqli_error($koneksi)
+			];
+			$_SESSION["old_input"] = $oldInput;
+			unset($_SESSION["status_validasi"]);
+		}
 	}
 }
 
@@ -328,9 +337,18 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 						<?php endforeach; ?>
 					</ul>
 				</div>
+			<?php elseif (!empty($_SESSION["form_errors"])): ?>
+				<div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
+					<strong>Terjadi kesalahan penyimpanan:</strong>
+					<ul>
+						<?php foreach ($_SESSION["form_errors"] as $err): ?>
+							<li><?= htmlspecialchars($err) ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
 			<?php elseif ($_SERVER["REQUEST_METHOD"] === "POST"): ?>
 				<div style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px;">
-					Data valid! Minat yang dipilih: <strong><?= htmlspecialchars($minat) ?></strong>
+					<?= htmlspecialchars($_SESSION["status_validasi"] ?? "Data berhasil disimpan ke database.") ?>
 				</div>
 			<?php endif; ?>
 
