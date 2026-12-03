@@ -113,19 +113,33 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 		unset($_SESSION["status_validasi"]);
 		}
 
-		// Mengikat nilai ke parameter kueri.
-mysqli_stmt_bind_param(
-$stmt,
-"ssisssss",
-$nama,
-$email,
-$semesterValid,
-$tanggal,
-$jenisPesan,
-$minat,
-$prodi,
-$pesan
-);
+		// E3 Mengikat nilai ke parameter kueri.
+		mysqli_stmt_bind_param(
+		$stmt,
+		"ssisssss",
+		$nama,
+		$email,
+		$semesterValid,
+		$tanggal,
+		$jenisPesan,
+		$minat,
+		$prodi,
+		$pesan
+		);
+
+		// E4 Menjalankan kueri INSERT.
+if (mysqli_stmt_execute($stmt)) {
+$_SESSION["status_validasi"] =
+"Data berhasil disimpan ke database.";
+unset($_SESSION["form_errors"]);
+unset($_SESSION["old_input"]);
+} else {
+$_SESSION["form_errors"] = [
+"Data gagal disimpan ke database."
+];
+$_SESSION["old_input"] = $oldInput;
+unset($_SESSION["status_validasi"]);
+}
 
 	// Tahap penyimpanan ke database (D6) nanti ditaruh di dalam if (empty($errors)) di bawah ini:
 	if (empty($errors)) {
