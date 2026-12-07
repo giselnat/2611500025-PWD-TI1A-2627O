@@ -417,6 +417,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<?php foreach ($dataKontak as $data): ?>
 						<section>
 							<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+							<!-- P13 -->
+							<p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
 							<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
 							<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
 							<p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>

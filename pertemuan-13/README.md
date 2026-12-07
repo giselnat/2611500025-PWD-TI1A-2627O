@@ -73,3 +73,24 @@ Tidak ada.
 
 **Catatan:**  
 Tidak ada kendala. Basis data `db_pwd_2611500025` beserta tabel `tbl_kontak_2611500025` tersedia dengan struktur atribut yang lengkap dan memiliki record aktif yang siap digunakan untuk pengujian fitur Edit pada P13.
+---
+
+## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
+
+**Hasil pemeriksaan tautan Edit:**
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+| --- | --- | --- | --- |
+| 1 | Dipilih | `id=1` | Sesuai |
+| 2 | Dipilih | `id=2` | Sesuai |
+
+**Contoh URL yang dihasilkan:**
+- Record ID 1: `index.php?id=1#contact`
+- Record ID 2: `index.php?id=2#contact`
+
+**Catatan hasil pengujian:**  
+Setiap record kontak yang ditampilkan pada halaman telah memiliki tautan Edit. Ketika tautan Edit dipilih, nilai parameter `id` pada bilah alamat URL berubah sesuai dengan primary key record yang diklik dan tampilan browser otomatis diarahkan ke bagian formulir Kontak (`#contact`).
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**  
+Tidak ada.
