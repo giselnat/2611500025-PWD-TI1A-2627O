@@ -153,12 +153,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			$_SESSION["old_input"] = $oldInput;
 			unset($_SESSION["status_validasi"]);
 		}
+	} else {
+		// F.3 & F.4: Jika validasi gagal, simpan errors dan oldInput ke session.
+		$_SESSION["form_errors"] = $errors;
+		$_SESSION["old_input"] = $oldInput;
+		unset($_SESSION["status_validasi"]);
 	}
+
+	// F2 Mengarahkan kembali browser ke halaman GET.
+	header("Location: index.php#contact");
+	exit;
 }
 
-// F2 Mengarahkan kembali browser ke halaman GET.
-header("Location: index.php#contact");
-exit;
+// F.3 & F.4: Mengambil flash message dan old input dari session setelah redirect GET.
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$oldInput = $_SESSION["old_input"] ?? [];
+unset($_SESSION["form_errors"], $_SESSION["status_validasi"], $_SESSION["old_input"]);
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2611500025";
@@ -331,29 +342,17 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				<a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
 			</p>
 
-			<!-- Tampilkan daftar error tepat di atas form jika validasi gagal -->
-			<?php if (!empty($errors)): ?>
-				<div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
-					<strong>Terjadi kesalahan pengisian:</strong>
-					<ul>
-						<?php foreach ($errors as $err): ?>
-							<li><?= htmlspecialchars($err) ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			<?php elseif (!empty($_SESSION["form_errors"])): ?>
-				<div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
-					<strong>Terjadi kesalahan penyimpanan:</strong>
-					<ul>
-						<?php foreach ($_SESSION["form_errors"] as $err): ?>
-							<li><?= htmlspecialchars($err) ?></li>
-						<?php endforeach; ?>
-					</ul>
-				</div>
-			<?php elseif ($_SERVER["REQUEST_METHOD"] === "POST"): ?>
-				<div style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px;">
-					<?= htmlspecialchars($_SESSION["status_validasi"] ?? "Data berhasil disimpan ke database.") ?>
-				</div>
+			<!-- F.3 & F.5: Menampilkan flash message dari session -->
+			<?php if (count($errors) > 0): ?>
+				<ul class="form-feedback-error">
+					<?php foreach ($errors as $error): ?>
+						<li><?= bersihkan($error); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php elseif ($statusValidasi !== ""): ?>
+				<p class="form-feedback-success">
+					<?= bersihkan($statusValidasi); ?>
+				</p>
 			<?php endif; ?>
 
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php#contact" method="post" novalidate>
