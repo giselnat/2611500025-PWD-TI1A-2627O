@@ -94,3 +94,26 @@ Setiap record kontak yang ditampilkan pada halaman telah memiliki tautan Edit. K
 
 **Catatan kendala:**  
 Tidak ada.
+---
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+
+**Hasil pengujian:**
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| ------------ | ------------------------ | ------------------------ |
+| `1` | Bilangan bulat positif | Lolos validasi |
+| `abc` | Bukan bilangan bulat | Ditolak |
+| `0` | Di bawah batas minimal 1 | Ditolak |
+
+**Contoh URL yang diuji:**
+- ID valid: `index.php?id=1#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+
+**Catatan hasil pengujian:**  
+Parameter `id` yang dikirimkan melalui URL berhasil diterima menggunakan superglobal `$_GET` dan divalidasi dengan `FILTER_VALIDATE_INT` (`min_range => 1`). Pengujian menggunakan ID valid (`1`) lolos validasi tanpa memunculkan pesan kesalahan, sedangkan input tidak valid berupa teks (`abc`) dan bilangan di bawah batas minimal (`0`) ditolak serta menampilkan pesan `ID data tidak valid.` di bawah formulir kontak.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**  
+Tidak ada.
