@@ -53,3 +53,23 @@ Aplikasi P13 dapat diakses dengan baik melalui localhost setelah seluruh berkas 
 
 **Catatan kendala:**  
 Tidak ada.
+---
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- **Nama basis data:** `db_pwd_2611500025`
+- **Nama tabel:** `tbl_kontak_2611500025`
+- **Atribut primary key:** `id`
+- **Tipe data id:** `INT`
+- **AUTO_INCREMENT:** Ya
+- **Jumlah record saat pemeriksaan:** [isi jumlah aktual, misal: 4]
+- **Record yang tersedia untuk pengujian: [ ID 1, ID 2 ]
+
+**Hasil pemeriksaan:**
+- **Basis data tersedia:** Ya
+- **Tabel kontak tersedia:** Ya
+- **Primary key dan AUTO_INCREMENT sesuai:** Ya
+- **Record kontak tersedia:** Ya
+
+**Catatan:**  
+Tidak ada kendala. Basis data `db_pwd_2611500025` beserta tabel `tbl_kontak_2611500025` tersedia dengan struktur atribut yang lengkap dan memiliki record aktif yang siap digunakan untuk pengujian fitur Edit pada P13.
