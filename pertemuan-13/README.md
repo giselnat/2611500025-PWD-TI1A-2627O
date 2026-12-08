@@ -172,3 +172,33 @@ Variabel `$modeEdit`, `$recordDitemukan`, dan `$nilaiForm` telah ditempatkan tep
 
 **Catatan kendala:**
 Tidak ada.
+## G.2 Pengolahan Data Minat untuk Checkbox
+**Kode pengolahan:**
+```php
+$minatForm =$recordDitemukan
+    ? array_map("trim", explode(",", $dataEdit["minat"]))
+    : ($oldInput["minat"] ?? []);
+    Hasil pemeriksaan kode:
+
+Sumber data mode edit: $dataEdit["minat"]
+
+Pemisah data: koma (,)
+
+Fungsi pemisah teks: explode()
+
+Fungsi penghapus spasi: array_map("trim", ...)
+
+Sumber data mode tambah: $oldInput["minat"]
+
+Contoh perubahan data:
+Data teks: HTML, CSS
+Hasil larik: ["HTML", "CSS"]
+
+Catatan hasil pemeriksaan:
+Deklarasi $minatForm telah ditempatkan tepat setelah $nilaiForm. Saat record ditemukan, teks minat dari $dataEdit["minat"] berhasil dipecah menggunakan explode() dan dibersihkan spasinya menggunakan array_map("trim", ...). Saat record tidak ditemukan, sistem tetap mengambil data dari $oldInput["minat"] atau larik kosong [].
+
+Status pemeriksaan: Sesuai
+
+Catatan kendala:
+Tidak ada.
+
