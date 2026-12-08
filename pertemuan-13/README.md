@@ -150,3 +150,25 @@ Status pengujian: Berhasil
 
 Catatan kendala:
 Tidak ada.
+## G.1 Penentuan Sumber Nilai Formulir
+**Variabel yang digunakan:**
+| Variabel | Fungsi |
+| ------------------ | ---------------------------------------------------------- |
+| `$modeEdit` | Menentukan apakah URL memuat parameter `id` |
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm` | Menentukan sumber nilai awal formulir |
+| `$oldInput` | Mempertahankan masukan sebelumnya pada formulir tambah |
+
+**Hasil pemeriksaan kode:**
+- Kode pengambilan `$oldInput` dari session: Tetap tersedia
+- Deklarasi `$modeEdit`: Sesuai
+- Deklarasi `$recordDitemukan`: Sesuai
+- Penentuan `$nilaiForm`: Sesuai
+
+**Catatan hasil pemeriksaan:**
+Variabel `$modeEdit`, `$recordDitemukan`, dan `$nilaiForm` telah ditempatkan tepat setelah pengambilan dan penghapusan session `old_input`, sementara `$oldInput` tetap dipertahankan. Sumber nilai formulir sudah berhasil dibedakan antara `$dataEdit` (untuk mode edit saat record ditemukan) dan `$oldInput` (untuk mode tambah).
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+Tidak ada.
