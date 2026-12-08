@@ -260,3 +260,22 @@ Status pengujian: Berhasil
 
 Catatan kendala:
 Tidak ada.
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+### 1. Mode Tambah
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan]
+- Validasi JavaScript: [Berfungsi]
+### 2. Mode Edit
+- Data awal formulir: [Sesuai]
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan]
+- Keterangan penyimpanan perubahan P14: [Ditampilkan]
+- Pengiriman formulir edit: [Dicegah]
+**Catatan hasil pengujian:**
+Pada akses normal (index.php), formulir tampil dalam mode tambah dengan kelas form-tambah, atribut data-validation="contact" aktif, serta tombol Kirim dan Batal yang berfungsi penuh. Ketika tautan Edit pada salah satu record diklik (index.php?id=...#contact), formulir otomatis berubah ke mode edit dengan kelas form-edit, tombol Kirim dan Batal digantikan oleh pesan keterangan "Formulir edit sedang dalam tahap penyajian data. Penyimpanan perubahan akan diterapkan pada P14.", serta pengiriman form tertahan sehingga tidak memicu penyimpanan data baru secara tidak sengaja.
+
+Status pengujian: Berhasil
+
+Catatan kendala:
+Tidak ada.
