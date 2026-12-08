@@ -202,3 +202,33 @@ Status pemeriksaan: Sesuai
 Catatan kendala:
 Tidak ada.
 
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+**Elemen formulir yang diperbarui:**
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+**Hasil pemeriksaan kode:**
+- Input nama: [Sesuai]
+- Input email: [Sesuai]
+- Input semester: [Sesuai]
+- Input tanggal: [Sesuai]
+- Textarea pesan: [Sesuai]
+**Catatan hasil pemeriksaan:**
+Hasil pemeriksaan kode:
+Input nama: Sesuai
+Input email: Sesuai
+Input semester: Sesuai
+Input tanggal: Sesuai
+Textarea pesan: Sesuai
+
+Catatan hasil pemeriksaan:
+Seluruh elemen input (nama, email, semester, tanggal) telah mengisi atribut value dan elemen textarea (pesan) telah mengisi konten di antara tag pembuka serta penutup menggunakan variabel $nilaiForm disertai operator null coalescing (?? ""). Setiap keluaran nilai awal juga telah diamankan dengan fungsi bersihkan() untuk mencegah celah keamanan XSS saat data ditampilkan kembali pada mode edit maupun saat terjadi gagal validasi.
+
+Status pemeriksaan: Sesuai
+
+Catatan kendala:
+Tidak ada
