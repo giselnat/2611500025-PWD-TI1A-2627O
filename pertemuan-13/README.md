@@ -232,3 +232,31 @@ Status pemeriksaan: Sesuai
 
 Catatan kendala:
 Tidak ada
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+**Data pilihan pada record yang diuji:**
+- ID record: [1]
+- Jenis pesan: [Pertanyaan]
+- Minat: [HTML, CSS]
+- Program studi: [Teknik Informatika]
+**Hasil pemeriksaan formulir edit:
+Hasil pemeriksaan formulir edit:
+**Hasil pemeriksaan formulir edit:**
+| Elemen | Data pada record | Hasil tampilan |
+| -------------------- | ----------------------- | --------------------- |
+| Radio jenis pesan | [Pertanyaan] | [ Sesuai] |
+| Checkbox HTML | [Dipilih] | [Sesuai] |
+| Checkbox CSS | [Dipilih] | [Sesuai] |
+| Select program studi | [TI] | [Sesuai] |
+**Pemeriksaan formulir tambah:**
+- Radio jenis pesan: [Sesuai]
+- Checkbox minat: [Sesuai]
+- Select program studi: [Sesuai]
+
+**Catatan hasil pengujian:**
+Saat tombol Edit diklik pada salah satu record (misalnya index.php?id=1#contact), seluruh elemen pilihan pada formulir edit otomatis terisi (prefill) sesuai dengan data di basis data: radio button Pertanyaan terpilih, kedua checkbox (HTML dan CSS) tercentang karena string "HTML, CSS" berhasil dipecah menjadi array melalui explode(",", $dataEdit["minat"]) dan array_map("trim", ...), serta opsi Teknik Informatika (TI) terpilih pada dropdown select. Selain itu, pengujian pada formulir mode tambah (saat submit dengan input tidak valid) menunjukkan bahwa mekanisme old input dari $_SESSION["old_input"] tetap berfungsi normal untuk mempertahankan pilihan radio, checkbox, dan select sebelumnya.
+
+Status pengujian: Berhasil
+
+Catatan kendala:
+Tidak ada.
