@@ -117,3 +117,36 @@ Parameter `id` yang dikirimkan melalui URL berhasil diterima menggunakan supergl
 
 **Catatan kendala:**  
 Tidak ada.
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+### 1. Kueri SELECT
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+```sql
+SELECT * FROM tbl_kontak_nim WHERE id = ?
+```
+### 2. Penggunaan MySQLi Prepared Statement
+- `mysqli_prepare()`: menyiapkan statement SELECT.
+- `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer).
+- `mysqli_stmt_execute()`: menjalankan statement.
+- `mysqli_stmt_get_result()`: mengambil hasil kueri.
+- `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
+- `mysqli_free_result()`: melepaskan hasil kueri.
+- `mysqli_stmt_close()`: menutup statement.
+### 3. Penanganan Kondisi
+| Kondisi | Pesan aplikasi |
+| ------------------------- | ---------------------------------------- |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan. |
+| Eksekusi kueri gagal | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca | Hasil pengambilan data gagal dibaca. |
+| Record tidak ditemukan | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan | Data berhasil ditemukan. |
+### 4. Hasil Pengujian
+1	Record tersedia	Data berhasil ditemukan.	
+122	Record tidak tersedia. Data dengan ID tersebut tidak ditemukan.
+### 5. Catatan Hasil Pengujian
+Aplikasi berhasil mengambil satu record berdasarkan ID yang divalidasi dan menampilkan pesan "Data berhasil ditemukan." saat record tersedia pada basis data. Ketika diuji menggunakan bilangan bulat positif yang tidak terdapat pada tabel, aplikasi juga berhasil menangani kondisi tersebut dengan menampilkan pesan "Data dengan ID tersebut tidak ditemukan.".
+
+Status pengujian: Berhasil
+
+Catatan kendala:
+Tidak ada.

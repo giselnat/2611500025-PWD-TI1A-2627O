@@ -21,7 +21,43 @@ FILTER_VALIDATE_INT,
 if ($idValid === false) {
 $pesanEdit = "ID data tidak valid.";
 } else {
-// Proses pengambilan satu record berdasarkan ID.
+// P13:F1 Mengambil satu record berdasarkan ID.
+$sqlEdit = "SELECT * FROM tbl_kontak_nim WHERE id = ?";
+
+// F.2: Menyiapkan statement.
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+    if (!$stmtEdit) {
+        $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+    } else {
+
+// F.3: Mengikat parameter ID (integer).
+    mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+// F.4: Menjalankan kueri dan mengambil hasil record.
+    if (!mysqli_stmt_execute($stmtEdit)) {
+        $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+    } else {
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+	// F.5: Memeriksa hasil kueri dan mengambil record.
+            if ($hasilEdit === false) {
+                $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+            } else {
+                $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+                if ($dataEdit === null) {
+                    $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+                } else {
+                    $pesanEdit = "Data berhasil ditemukan.";
+                }
+
+                mysqli_free_result($hasilEdit);
+            }
+        }
+		// F.6: Menutup statement setelah seluruh proses selesai.
+        mysqli_stmt_close($stmtEdit);
+    }
 }
 
 // P12: Mengambil dan memvalidasi data formulir.
