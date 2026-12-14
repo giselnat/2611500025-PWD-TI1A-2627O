@@ -66,3 +66,23 @@ P14.
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 [Tidak ada]
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500025`
+- Nama tabel: `tbl_kontak_2611500025`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: [Ya]
+- Jumlah record saat pemeriksaan: [4]
+- Record yang tersedia untuk pengujian: [ID 1, 2, 3, 4]
+**Hasil pemeriksaan:**
+- Basis data tersedia: [Ya]
+- Tabel kontak tersedia: [Ya]
+- Struktur atribut sesuai: [Ya]
+- Primary key dan `AUTO_INCREMENT` sesuai: [Ya
+- Record kontak tersedia : [Ya]
+**Catatan hasil pemeriksaan:**
+[Basis data `db_pwd_2611500025` dan tabel `tbl_kontak_2611500025` berhasil ditemukan dan dapat diakses melalui phpMyAdmin/MySQL. Seluruh struktur kolom dan tipe data pada tabel kontak telah sesuai dengan rancangan pada pertemuan sebelumnya, termasuk kolom `id` bertipe `INT` yang sudah diatur sebagai `PRIMARY KEY` dengan atribut `AUTO_INCREMENT`. Di dalam tabel sudah tersedia data (record) kontak aktif yang siap digunakan untuk menguji proses pemilihan data dan pembaruan (`UPDATE`) pada Pertemuan 14.]
+**Status pemeriksaan:** [Berhasil]
+**Catatan kendala:**
+[Tidak ada]
