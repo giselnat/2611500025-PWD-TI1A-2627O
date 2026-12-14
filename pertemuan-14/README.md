@@ -39,3 +39,30 @@ P14.
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 [Tidak ada]
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 14 \ `
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia
+- `fungsi.php`: [Tersedia]
+- `koneksi.php`: [Tersedia]
+- `script.js`: [Tersedia]
+- `style.css`: [Tersedia]
+- `README.md`: [Tersedia]
+- `database p13.sql`: [Tersedia]
+- Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia]
+**Hasil pemeriksaan layanan:**
+- Apache: [Berjalan]
+- MySQL: [Berjalan]
+**Alamat aplikasi P14:**
+`http://localhost/pwd/[direktori - proyek]/pertemuan - 14/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses/Tidak dapat diakses]
+- Tampilan profil dan navigasi: [Sesuai/Tidak sesuai]
+- Penyajian data kontak: [Data berhasil ditampilkan/Data tidak berhasil ditampilkan]
+**Catatan hasil pemeriksaan:**
+[Seluruh berkas dan direktori dari `pertemuan-13` (kecuali `README.md` dan `database p13.sql`) telah berhasil disalin ke direktori baru `pertemuan-14`, sementara artefak pada `pertemuan-13` tetap utuh sebagai acuan. Layanan Apache dan MySQL di Laragon berjalan dengan normal. Aplikasi `pertemuan-14` dapat dibuka melalui peramban, tampilan profil serta navigasi berfungsi baik, dan daftar data kontak dari basis data berhasil dimuat tanpa galat.]
+**Status pemeriksaan:** [Berhasil]
+**Catatan kendala:**
+[Tidak ada]
