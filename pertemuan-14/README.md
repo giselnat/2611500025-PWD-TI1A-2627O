@@ -138,3 +138,19 @@ Atribut `onsubmit="return false;"` pada tag pembuka `#contactForm` telah dihapus
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: Tidak ditampilkan
+**Catatan hasil pengujian:**
+Pada mode tambah, tombol Kirim dan Batal tampil normal. Pada mode edit dengan ID yang valid, muncul tombol Simpan Perubahan dan tautan Batal yang mengarah kembali ke `index.php#contact`. Ketika diuji dengan ID yang tidak terdaftar di database, tombol pengiriman tidak ditampilkan.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada.
