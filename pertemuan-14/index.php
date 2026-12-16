@@ -432,8 +432,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
 			<!-- P13 G.5: Form mode tambah dan mode edit -->
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
-				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-				action="index.php" method="post" novalidate
+<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+action="index.php" method="post" novalidate>
 				<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
 
 				<!-- P13 G.3: Nilai awal pada input teks -->
