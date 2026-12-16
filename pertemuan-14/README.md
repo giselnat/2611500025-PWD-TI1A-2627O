@@ -86,3 +86,19 @@ P14.
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 [Tidak ada]
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post - Redirect - Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+**Hasil pemahaman:**
+[Pada P14, proses UPDATE dilanjutkan dari pemilihan data dan penyajian formulir edit pada P13 menuju pengiriman perubahan melalui metode POST dengan menyertakan aksi `update` dan primary key `id`. Di sisi peladen, aplikasi memeriksa metode permintaan dan aksi, memvalidasi `id` serta seluruh data masukan setelah normalisasi (`trim()` dan penyaringan checkbox), mengecek keberadaan record, lalu mengeksekusi kueri `UPDATE` pada `tbl_kontak_2611500025` menggunakan MySQLi Prepared Statement. Setelah pemrosesan, pola Post-Redirect-Get (PRG) mengarahkan ulang peramban menggunakan flash message berbasis session, mempertahankan input lama (`$_SESSION["old_input"]`) saat gagal, dan memverifikasi hasil perubahan melalui operasi READ.]
+**Status pembelajaran:** [Selesai]
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.

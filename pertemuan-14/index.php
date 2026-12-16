@@ -3,6 +3,12 @@ session_start(); // P12
 require_once("fungsi.php");
 require_once("koneksi.php"); // P11
 
+// P14 ## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+UPDATE tbl_kontak_nim
+SET nama = ?, email = ?, semester = ?, tanggal = ?,
+jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
+WHERE id = ?
+
 // P13: Menerima dan memvalidasi ID record melalui GET.
 $pesanEdit = "";
 $dataEdit = null;
