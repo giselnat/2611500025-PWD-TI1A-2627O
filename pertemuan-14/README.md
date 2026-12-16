@@ -114,3 +114,13 @@ Materi yang telah dipelajari:
 **Hasil pemeriksaan aktual:**
 [Pada mode edit (`?id=1`), formulir berhasil menampilkan data lama dari database, namun pengiriman dicegah oleh atribut `onsubmit="return false;"` dan belum memiliki tombol submit. Pada mode tambah, tombol Kirim dan Batal tersedia dengan normal.]
 **Status pemeriksaan:** [Selesai]
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+**Hasil pemeriksaan aktual:**
+Atribut `onsubmit="return false;"` pada tag pembuka `#contactForm` telah dihapus. Pemisahan class `form-edit` dan `form-tambah` serta atribut `data-validation="contact"` untuk mode tambah tetap dipertahankan.
+**Status:** Selesai
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan pada tahap berikutnya.
