@@ -507,6 +507,13 @@ action="index.php" method="post" novalidate>
 					<button type="submit">Kirim</button>
 					<button type="reset">Batal</button>
 				<?php endif; ?>
+				<form id="contactForm" class="js-contact-form ..."
+				<?php if ($modeEdit && $recordDitemukan): ?>
+				<input type="hidden" name="aksi" value="update" />
+				<input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+				<?php elseif (!$modeEdit): ?>
+				<input type="hidden" name="aksi" value="tambah" />
+				<?php endif; ?>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
