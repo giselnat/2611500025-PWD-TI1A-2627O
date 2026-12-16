@@ -102,3 +102,15 @@ Materi yang telah dipelajari:
 [Pada P14, proses UPDATE dilanjutkan dari pemilihan data dan penyajian formulir edit pada P13 menuju pengiriman perubahan melalui metode POST dengan menyertakan aksi `update` dan primary key `id`. Di sisi peladen, aplikasi memeriksa metode permintaan dan aksi, memvalidasi `id` serta seluruh data masukan setelah normalisasi (`trim()` dan penyaringan checkbox), mengecek keberadaan record, lalu mengeksekusi kueri `UPDATE` pada `tbl_kontak_2611500025` menggunakan MySQLi Prepared Statement. Setelah pemrosesan, pola Post-Redirect-Get (PRG) mengarahkan ulang peramban menggunakan flash message berbasis session, mempertahankan input lama (`$_SESSION["old_input"]`) saat gagal, dan memverifikasi hasil perubahan melalui operasi READ.]
 **Status pembelajaran:** [Selesai]
 **Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
+
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: [Ditemukan]
+- Data lama pada formulir edit: [Ditampilkan]
+- Tombol formulir tambah: [Tersedia]
+**Hasil pemeriksaan aktual:**
+[Pada mode edit (`?id=1`), formulir berhasil menampilkan data lama dari database, namun pengiriman dicegah oleh atribut `onsubmit="return false;"` dan belum memiliki tombol submit. Pada mode tambah, tombol Kirim dan Batal tersedia dengan normal.]
+**Status pemeriksaan:** [Selesai]
