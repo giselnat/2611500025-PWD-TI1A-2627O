@@ -367,3 +367,15 @@ Tidak ada
 **Catatan hasil pemeriksaan:**
 Kondisi $updateGagal memeriksa aksi "update" dan isi $_SESSION["form_errors"] sehingga mengarahkan kembali ke index.php?id={id}#contact saat gagal dan ke index.php#contact saat berhasil.
 **Status:** Selesai
+
+## H.4 Penampilan Flash Message
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form - feedback - error`
+- Tampilan pesan keberhasilan: `form - feedback - success`
+- Fungsi penanganan keluaran: `bersihkan()`
+**Hasil pemeriksaan aktual:**
+- Pesan kesalahan: Tersedia
+- Pesan keberhasilan: Tersedia
+- Posisi pesan: Sebelum formulir
+**Status:** Selesai
