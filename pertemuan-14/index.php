@@ -250,6 +250,20 @@ $minat = implode(", ", $minatValid);
 $sqlUpdate = "UPDATE tbl_kontak_2611500025 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
 ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+if ($stmtUpdate) {
+mysqli_stmt_bind_param(
+$stmtUpdate,
+"ssisssssi",
+$nama,
+$email,
+$semesterValid,
+$tanggal,
+$jenisPesan,
+$minat,
+$prodi,
+$pesan,
+$idUpdate
+);
 }
 ...
 

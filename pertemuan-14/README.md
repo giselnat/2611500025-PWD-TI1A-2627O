@@ -298,3 +298,13 @@ Status: Selesai
 **Hasil pemeriksaan aktual:**
 Pemanggilan mysqli_prepare($koneksi, $sqlUpdate) sudah ditambahkan dan disimpan ke variabel $stmtUpdate.
 Status: Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+**Hasil pemeriksaan aktual:**
+Seluruh 9 parameter telah diikat menggunakan mysqli_stmt_bind_param() dengan tipe "ssisssssi" sesuai urutan placeholder pada $sqlUpdate.
+Status:Selesai
