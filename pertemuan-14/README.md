@@ -154,3 +154,12 @@ Pada mode tambah, tombol Kirim dan Batal tampil normal. Pada mode edit dengan ID
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada.
+
+## E.1 Pemeriksaan Metode Permintaan
+- Berkas: `index.php`
+- Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- Kondisi pemeriksaan: Tetap tersedia
+- Posisi pemeriksaan: Sebelum pemrosesan data formulir.
+**Hasil pemeriksaan aktual:**
+Pemeriksaan $_SERVER["REQUEST_METHOD"] === "POST" sudah tersedia pada index.php dan berada sebelum kode pengambilan serta pemrosesan data formulir.
+**Status:** Selesai
