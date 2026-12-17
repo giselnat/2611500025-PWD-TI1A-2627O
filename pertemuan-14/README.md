@@ -289,3 +289,12 @@ Tidak ada
 **Hasil pemeriksaan aktual:**
 Kueri $sqlUpdate memperbarui 8 atribut pada tabel kontak dengan kondisi WHERE id = ?, dan nilai $minat dibentuk melalui implode(", ", $minatValid) di dalam blok else saat $recordAda bernilai true.
 Status: Selesai
+
+## G.3 Persiapan Kueri UPDATE
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+**Hasil pemeriksaan aktual:**
+Pemanggilan mysqli_prepare($koneksi, $sqlUpdate) sudah ditambahkan dan disimpan ke variabel $stmtUpdate.
+Status: Selesai
