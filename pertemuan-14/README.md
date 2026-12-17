@@ -357,3 +357,13 @@ Variabel $updateGagal menentukan tujuan ke index.php?id={id}#contact saat UPDATE
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## H.3 Pemertahanan Konteks Edit
+**Hasil pemeriksaan kode:**
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan pada tujuan redirect ketika gagal: Ya
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+**Catatan hasil pemeriksaan:**
+Kondisi $updateGagal memeriksa aksi "update" dan isi $_SESSION["form_errors"] sehingga mengarahkan kembali ke index.php?id={id}#contact saat gagal dan ke index.php#contact saat berhasil.
+**Status:** Selesai
