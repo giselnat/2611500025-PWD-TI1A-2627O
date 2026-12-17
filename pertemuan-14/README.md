@@ -344,3 +344,16 @@ Tidak ada
 **Hasil pemeriksaan aktual:**
 Formulir menggunakan metode POST, pemrosesan POST berada sebelum keluaran HTML, dan alur redirect serta pengambilan ulang halaman menggunakan metode GET berbasis session.
 **Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+**Hasil pemeriksaan aktual:**
+Variabel $updateGagal menentukan tujuan ke index.php?id={id}#contact saat UPDATE gagal dan ke index.php#contact saat UPDATE berhasil atau proses CREATE, diakhiri header() dan exit di akhir blok POST.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
