@@ -365,6 +365,14 @@ $_SESSION["old_input"] = $oldInput;
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14
+$blokirForm = $_SESSION["blokir_form"] ?? false;
+// Menghapus data sementara agar hanya ditampilkan satu kali.
+unset($_SESSION["form_errors"]);
+unset($_SESSION["status_validasi"]);
+unset($_SESSION["old_input"]);
+// P14
+unset($_SESSION["blokir_form"]);
 unset($_SESSION["form_errors"], $_SESSION["status_validasi"], $_SESSION["old_input"]);
 
 // P13 G.1: Menentukan mode formulir dan status record.
