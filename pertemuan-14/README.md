@@ -463,3 +463,17 @@ Primary key tidak valid menampilkan pesan kesalahan dan memblokir formulir melal
 **Status pengujian:** Berhasil
 **Catatan kendala:**
 Tidak ada
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: update
+- Primary key: [Isi ID record yang diperiksa]
+**Hasil pemeriksaan record tidak ditemukan:**
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+**Catatan hasil pemeriksaan:**
+Pemisahan hidden input aksi ("tambah" dan "update") serta primary key id pada formulir Kontak sudah sesuai dengan kondisi $modeEdit dan $recordDitemukan.
+**Status:** Selesai
