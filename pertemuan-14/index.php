@@ -242,6 +242,15 @@ if ($hasilCek) mysqli_free_result($hasilCek);
 }
 mysqli_stmt_close($stmtCek);
 }
+...
+if (!$recordAda) {
+...
+} else {
+$minat = implode(", ", $minatValid);
+$sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
+?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+}
+...
 
 	// Tahap E: Penyimpanan data ke database jika tidak ada error validasi.
 	if (empty($errors)) {

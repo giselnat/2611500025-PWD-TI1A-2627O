@@ -279,3 +279,13 @@ Kueri SELECT menggunakan placeholder id = ? dengan pengikatan parameter $idUpdat
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## G.2 Penyusunan Kueri UPDATE
+- Nama tabel: `tbl_kontak_2611500025`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+**Hasil pemeriksaan aktual:**
+Kueri $sqlUpdate memperbarui 8 atribut pada tabel kontak dengan kondisi WHERE id = ?, dan nilai $minat dibentuk melalui implode(", ", $minatValid) di dalam blok else saat $recordAda bernilai true.
+Status: Selesai
