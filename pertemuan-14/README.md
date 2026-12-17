@@ -242,3 +242,13 @@ pesan, minat, program studi, dan pesan.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## F.4 Penyusunan Nilai Masukan
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+Larik $oldInput sudah memuat seluruh 8 elemen formulir dengan nama kunci yang sesuai serta menggunakan $semesterForm dan $minatValid.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
