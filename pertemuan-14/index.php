@@ -380,13 +380,13 @@ unset($_SESSION["form_errors"], $_SESSION["status_validasi"], $_SESSION["old_inp
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan sumber nilai awal formulir.
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// P14: Modif penentuan sumber nilai awal formulir.
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
 
-// P13 G.2: Mengubah data minat dari database menjadi larik.
-$minatForm = $recordDitemukan
-	? array_map("trim", explode(",", $dataEdit["minat"]))
-	: ($oldInput["minat"] ?? []);
+// P14: Modif mengubah data minat dari database menjadi larik.
+$minatForm = ($recordDitemukan && !$hasOldInput)
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2611500025";

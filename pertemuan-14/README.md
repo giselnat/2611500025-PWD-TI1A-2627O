@@ -415,3 +415,14 @@ Variabel $oldInput diambil dari $_SESSION, diikuti deklarasi $hasOldInput = isse
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada
+
+## I.3 Penentuan Sumber Nilai Formulir
+**Hasil pemeriksaan kode:**
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
+**Catatan hasil pemeriksaan:**
+Penentuan $nilaiForm dan $minatForm sudah menggunakan kondisi ($recordDitemukan && !$hasOldInput) setelah pengambilan session sehingga old input diprioritaskan saat tersedia.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada
