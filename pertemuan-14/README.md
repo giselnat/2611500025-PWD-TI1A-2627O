@@ -187,3 +187,17 @@ Tidak ada
 **Hasil pemeriksaan aktual:**
 Validasi primary key menggunakan FILTER_VALIDATE_INT dengan batas minimum 1 sudah ditambahkan khusus untuk aksi "update" setelah pemeriksaan aksi dan sebelum pemrosesan data formulir.
 **Status:** Selesai
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
+**Catatan hasil pemeriksaan:**
+Urutan blok POST, nama variabel ($aksiForm, $idInput, $idUpdate), kondisi validasi, pesan kesalahan session, redirect ke index.php#contact, dan pernyataan exit sudah sesuai dan berada sebelum pengambilan data formulir.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
