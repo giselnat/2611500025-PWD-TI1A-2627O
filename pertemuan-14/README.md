@@ -213,5 +213,16 @@ Tidak ada
 **Hasil pemeriksaan aktual:**
 Seluruh masukan teks dan checkbox minat sudah diambil melalui $_POST dengan pemeriksaan is_string() dan is_array(), pembatasan pilihan pada HTML dan CSS, serta penghapusan duplikasi menggunakan array_unique().
 **Status:** Selesai
+**Catatan kendala:**sss
+Tidak ada
+
+## F.2 Normalisasi Data Masukan
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+**Hasil pemeriksaan aktual:**
+Normalisasi data teks menggunakan trim() dan pengolahan checkbox menggunakan in_array(), array_unique(), serta array_values() sudah berada di dalam blok POST setelah perulangan foreach.
+**Status:** Selesai
 **Catatan kendala:**
 Tidak ada

@@ -163,7 +163,7 @@ exit;
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
-	// Mengambil data teks dari formulir tambah maupun edit
+	// F1 Mengambil data teks dari formulir tambah maupun edit
 $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
 $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
 $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
@@ -171,6 +171,7 @@ $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
 $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
 $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
 $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
+$minatValid = array_values(array_unique($minatValid));
 
 	// D5: Mengambil dan memvalidasi data checkbox.
 	$minatInput = $_POST["minat"] ?? [];
