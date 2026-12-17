@@ -319,3 +319,18 @@ Status:Selesai
 **Hasil pemeriksaan aktual:**
 Eksekusi mysqli_stmt_execute() sudah ditempatkan setelah pengikatan parameter dengan penanganan keberhasilan/kegagalan session dan penutupan statement menggunakan mysqli_stmt_close().
 *Status:Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+**Hasil pemeriksaan kode:**
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+**Catatan hasil pemeriksaan:**
+Seluruh alur pemeriksaan record, penyusunan kueri UPDATE, persiapan statement, pengikatan 9 parameter, eksekusi, serta penanganan kegagalan prepare dan execute sudah tersusun sesuai modul dengan kode CREATE tetap dipertahankan.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada

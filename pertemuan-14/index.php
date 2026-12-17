@@ -218,7 +218,8 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 		"prodi"       => $prodi,
 		"pesan"       => $pesan,
 	];
-	if (count($errors) > 0) {
+	
+if (count($errors) > 0) {
 // Menyimpan pesan kesalahan dan input lama ke session.
 $_SESSION["form_errors"] = $errors;
 $_SESSION["old_input"] = $oldInput;
@@ -230,7 +231,7 @@ unset($_SESSION["status_validasi"]);
 }
 
 // Memastikan primary key valid benar-benar menunjuk record yang ada.
-$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
+$sqlCek = "SELECT id FROM tbl_kontak_2611500025 WHERE id = ?";
 $stmtCek = mysqli_prepare($koneksi, $sqlCek);
 $recordAda = false;
 if ($stmtCek) {
