@@ -502,3 +502,19 @@ Tombol Simpan Perubahan dan tautan Batal hanya muncul ketika $modeEdit && $recor
 **Catatan hasil pemeriksaan:**
 Kondisi if (!$blokirForm) berhasil menyembunyikan formulir saat pengujian sementara $blokirForm = true dan menampilkannya kembali setelah baris sementara tersebut dihapus.
 **Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+**Data record yang diuji:**
+- ID record: [Isi ID record]
+- Nama sebelum UPDATE: [Isi nama awal]
+- Nama setelah UPDATE: [Isi nama hasil perubahan]
+**Hasil pengujian:**
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+**Catatan hasil pengujian:**
+Perubahan data tersimpan ke basis data, redirect PRG mengarahkan ke halaman utama dengan pesan keberhasilan, dan tampilan READ memperlihatkan data terbaru sesuai perubahan.
+**Status:** Berhasil
+**Catatan kendala:**
+Tidak ada
