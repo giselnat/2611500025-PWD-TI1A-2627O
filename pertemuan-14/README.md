@@ -332,5 +332,15 @@ Eksekusi mysqli_stmt_execute() sudah ditempatkan setelah pengikatan parameter de
 **Catatan hasil pemeriksaan:**
 Seluruh alur pemeriksaan record, penyusunan kueri UPDATE, persiapan statement, pengikatan 9 parameter, eksekusi, serta penanganan kegagalan prepare dan execute sudah tersusun sesuai modul dengan kode CREATE tetap dipertahankan.
 **Status:** Selesai
-**Catatan kendala:**
+Catatan kendala:
 Tidak ada
+
+## H.1 Memahami Pola PRG
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+**Hasil pemeriksaan aktual:**
+Formulir menggunakan metode POST, pemrosesan POST berada sebelum keluaran HTML, dan alur redirect serta pengambilan ulang halaman menggunakan metode GET berbasis session.
+**Status:** Selesai

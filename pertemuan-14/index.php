@@ -218,7 +218,7 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 		"prodi"       => $prodi,
 		"pesan"       => $pesan,
 	];
-	
+
 if (count($errors) > 0) {
 // Menyimpan pesan kesalahan dan input lama ke session.
 $_SESSION["form_errors"] = $errors;
@@ -273,6 +273,14 @@ $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
 $_SESSION["old_input"] = $oldInput;
 }
 mysqli_stmt_close($stmtUpdate);
+} else {
+$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+$_SESSION["old_input"] = $oldInput;
+}
+}
+} else {
+// Proses CREATE tetap dipertahankan.
+// Kode INSERT dari baseline P14 tetap berada di sini.
 }
 
 ...
