@@ -218,6 +218,16 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
 		"prodi"       => $prodi,
 		"pesan"       => $pesan,
 	];
+	if (count($errors) > 0) {
+// Menyimpan pesan kesalahan dan input lama ke session.
+$_SESSION["form_errors"] = $errors;
+$_SESSION["old_input"] = $oldInput;
+unset($_SESSION["status_validasi"]);
+} elseif ($aksiForm === "update") {
+// Proses UPDATE dikembangkan pada bagian G.
+} else {
+// Proses CREATE tetap dipertahankan
+}
 
 	// Tahap E: Penyimpanan data ke database jika tidak ada error validasi.
 	if (empty($errors)) {
