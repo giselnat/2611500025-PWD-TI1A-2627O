@@ -477,3 +477,18 @@ Tidak ada
 **Catatan hasil pemeriksaan:**
 Pemisahan hidden input aksi ("tambah" dan "update") serta primary key id pada formulir Kontak sudah sesuai dengan kondisi $modeEdit dan $recordDitemukan.
 **Status:** Selesai
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+**Hasil pemeriksaan record ditemukan:**
+- Data awal formulir: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+**Hasil pemeriksaan record tidak ditemukan:**
+- Pesan data tidak ditemukan: Ditampilkan
+- Tombol pengiriman formulir: Tidak ditampilkan
+**Hasil pemeriksaan mode tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Catatan hasil pemeriksaan:**
+Tombol Simpan Perubahan dan tautan Batal hanya muncul ketika $modeEdit && $recordDitemukan terpenuhi, sedangkan ID yang tidak ditemukan menyembunyikan tombol kirim dan menampilkan pesan kondisi record.
+**Status:** Selesai
