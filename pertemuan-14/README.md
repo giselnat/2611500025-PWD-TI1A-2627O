@@ -308,3 +308,14 @@ Status: Selesai
 **Hasil pemeriksaan aktual:**
 Seluruh 9 parameter telah diikat menggunakan mysqli_stmt_bind_param() dengan tipe "ssisssssi" sesuai urutan placeholder pada $sqlUpdate.
 Status:Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+**Hasil pemeriksaan aktual:**
+Eksekusi mysqli_stmt_execute() sudah ditempatkan setelah pengikatan parameter dengan penanganan keberhasilan/kegagalan session dan penutupan statement menggunakan mysqli_stmt_close().
+*Status:Selesai
