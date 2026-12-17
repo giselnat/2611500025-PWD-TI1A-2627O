@@ -102,8 +102,8 @@ if ($aksiForm === "update") {
 $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
 $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 if ($idUpdate === false) {
-$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
-$_SESSION["old_input"] = [];
+$_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+$_SESSION["old_input"] = $oldInput;
 $_SESSION["blokir_form"] = true;
 header("Location: index.php#contact");
 exit;

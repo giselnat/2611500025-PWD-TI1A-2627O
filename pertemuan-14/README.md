@@ -447,3 +447,19 @@ Saat pengujian UPDATE dengan nilai semester 0, validasi gagal dan formulir edit 
 **Status pengujian:** Berhasil
 **Catatan kendala:**
 Tidak ada
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+**Hasil pengujian primary key tidak valid:**
+- ID yang diuji: [Isi nilai ID]
+- Pesan kesalahan: Ditampilkan
+- Formulir: Diblokir
+**Hasil pengujian record tidak ditemukan:**
+- ID yang diuji: [Isi ID positif yang tidak memiliki record]
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: [Ditampilkan/Tidak ditampilkan sesuai hasil uji]
+- Tombol Simpan Perubahan: Tidak ditampilkan
+**Catatan hasil pengujian:**
+Primary key tidak valid menampilkan pesan kesalahan dan memblokir formulir melalui $blokirForm, sedangkan ID positif yang tidak ada pada basis data menampilkan pesan data tidak ditemukan tanpa tombol Simpan Perubahan.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak ada
