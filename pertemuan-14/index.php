@@ -655,7 +655,9 @@ action="index.php" method="post" novalidate>
 				<input type="hidden" name="aksi" value="tambah" />
 				<?php endif; ?>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
+				<?php if (!$blokirForm): ?>1qa
 			</form>
+				<?php endif; ?>
 
 			<?php if (isset($_GET["id"])): ?>
 				<p><?= bersihkan($pesanEdit); ?></p>

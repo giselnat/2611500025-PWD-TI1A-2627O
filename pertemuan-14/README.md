@@ -492,3 +492,13 @@ Pemisahan hidden input aksi ("tambah" dan "update") serta primary key id pada fo
 **Catatan hasil pemeriksaan:**
 Tombol Simpan Perubahan dan tautan Batal hanya muncul ketika $modeEdit && $recordDitemukan terpenuhi, sedangkan ID yang tidak ditemukan menyembunyikan tombol kirim dan menampilkan pesan kondisi record.
 **Status:** Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus
+**Catatan hasil pemeriksaan:**
+Kondisi if (!$blokirForm) berhasil menyembunyikan formulir saat pengujian sementara $blokirForm = true dan menampilkannya kembali setelah baris sementara tersebut dihapus.
+**Status:** Selesai
