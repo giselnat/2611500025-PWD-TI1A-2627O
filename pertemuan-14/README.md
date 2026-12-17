@@ -264,3 +264,18 @@ Percabangan if (count($errors) > 0) ... elseif ($aksiForm === "update") ... else
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## G.1 Pemeriksaan Keberadaan Record
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_nim`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+**Hasil pemeriksaan aktual:**
+Kueri SELECT menggunakan placeholder id = ? dengan pengikatan parameter $idUpdate bertipe "i" serta penutupan statement sudah ditambahkan di cabang elseif ($aksiForm === "update").
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
