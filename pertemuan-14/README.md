@@ -391,3 +391,15 @@ Kondisi $updateGagal memeriksa aksi "update" dan isi $_SESSION["form_errors"] se
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+**Hasil pemeriksaan kode:**
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+**Catatan hasil pemeriksaan:**
+Penyimpanan $_SESSION["old_input"] = $oldInput sudah tersedia pada keempat kondisi kegagalan di dalam blok pemrosesan POST tanpa duplikasi di luar kondisi kegagalan.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada
