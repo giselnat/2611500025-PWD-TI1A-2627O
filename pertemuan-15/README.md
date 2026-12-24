@@ -42,3 +42,29 @@ Fitur DELETE: Belum tersedia pada baseline P14.
 Aplikasi P14 dapat diakses melalui browser dengan layanan Apache dan MySQL aktif di Laragon. Tampilan profil, navigasi, formulir kontak, serta daftar data kontak (READ) berjalan dengan baik. Pengujian tambah data (CREATE) dan edit data (UPDATE) berhasil disimpan ke basis data tanpa error.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada.
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C:\laragon\www\pwd\[direktori-proyek]\pertemuan-15\`
+**Hasil pemeriksaan struktur direktori:**
+`index.php`: Tersedia
+`fungsi.php`: Tersedia
+`koneksi.php`: Tersedia
+`script.js`: Tersedia
+`style.css`: Tersedia
+`README.md`: Tersedia
+`db-p14-db_pwd_2611500025.sql`: Tidak disalin ke `pertemuan-15/` (tetap berada di `pertemuan-14/` sebagai cadangan baseline).
+Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+**Hasil pemeriksaan layanan:**
+Apache: Berjalan
+MySQL: Berjalan
+**Alamat aplikasi P15:**
+`http://localhost/pwd/[direktori-proyek]/pertemuan-15/`
+**Hasil pengujian aplikasi:**
+Halaman utama: Dapat diakses
+Tampilan profil dan navigasi: Sesuai
+Penyajian data kontak: Data berhasil ditampilkan
+**Catatan hasil pemeriksaan:**
+Seluruh berkas pendukung dari `pertemuan-14/` (kecuali `README.md` dan berkas `.sql`) telah disalin ke `pertemuan-15/`. Layanan Apache dan MySQL aktif, halaman utama dapat dibuka, dan data kontak dari basis data berhasil ditampilkan.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada.
