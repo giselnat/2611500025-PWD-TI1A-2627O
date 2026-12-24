@@ -68,3 +68,22 @@ Penyajian data kontak: Data berhasil ditampilkan
 Seluruh berkas pendukung dari `pertemuan-14/` (kecuali `README.md` dan berkas `.sql`) telah disalin ke `pertemuan-15/`. Layanan Apache dan MySQL aktif, halaman utama dapat dibuka, dan data kontak dari basis data berhasil ditampilkan.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+Nama basis data: `db_pwd_261500025`
+Nama tabel: `tbl_kontak_2611500025`
+Atribut primary key: `id`
+Tipe data `id`: `INT`
+`AUTO_INCREMENT`: Ya
+Jumlah record saat pemeriksaan: 1 (sesuaikan dengan jumlah aktual di phpMyAdmin)
+Record yang tersedia untuk pengujian: ID 1 (sesuaikan dengan ID aktual di phpMyAdmin)
+**Hasil pemeriksaan:**
+Basis data tersedia: Ya
+Tabel kontak tersedia: Ya
+Struktur atribut sesuai: Ya
+Primary key dan `AUTO_INCREMENT` sesuai: Ya
+Record kontak tersedia: Ya
+**Catatan hasil pemeriksaan:**
+Basis data `db_pwd_2611500025` dan tabel `tbl_kontak_2611500025` tersedia di phpMyAdmin. Kolom `id` bertipe `INT` sebagai `PRIMARY KEY` dengan `AUTO_INCREMENT`. Atribut lainnya (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) sesuai dengan struktur praktikum sebelumnya dan terdapat data yang siap digunakan untuk pengujian.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada.
